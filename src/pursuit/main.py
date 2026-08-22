@@ -12,6 +12,15 @@ spawns two copies of this exact command, one per role's directory.
 A thin shell: it parses --config-dir, loads the resolved config, and hands
 off to `agent_lifecycle.run_agent`. It holds no game rule, no turn logic and
 no state machine of its own.
+
+ONE FORK, AND THE CONFIG DIRECTORY DECIDES IT. `config/<role>/kit.json`'s
+`protocol` selects which wire THIS seat speaks: `pursuit-v1` is the protocol
+built in phases 2-8 and is what ships, `reference-v3` is the league kit's
+(Phase 9) and hands off to `pursuit.kit.runtime.run` instead. The environment
+variable `PURSUIT_PROTOCOL` overrides the file so a rehearsal never has to
+edit the shipped config -- see `pursuit.kit.runtime_env` for why that matters.
+A directory with no kit.json at all is not in kit mode, which keeps every
+pre-Phase-9 config and test on the path it was written for.
 """
 
 from __future__ import annotations
@@ -20,6 +29,8 @@ import argparse
 import asyncio
 
 from pursuit.constants import Outcome
+from pursuit.kit.runtime import kit_selected
+from pursuit.kit.runtime import run as run_kit_series
 from pursuit.network import agent_lifecycle
 
 # A technical loss -- including one the Final-Reveal mutual audit declared
@@ -54,6 +65,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"listen={cfg.net.host}:{cfg.net.port}")
         print(f"opponent_url={cfg.net.opponent_url}")
         return 0
+
+    if kit_selected(args.config_dir):
+        return asyncio.run(run_kit_series(args.config_dir))
 
     outcome = asyncio.run(agent_lifecycle.run_agent(args.config_dir))
     return EXIT_TECHNICAL_LOSS if outcome is Outcome.TECHNICAL_LOSS else 0
