@@ -16,6 +16,8 @@ completion.
 **Phase Numbering:**
 
 - Integer phases (1–8): mandated milestone work
+- Phase 9: an interop phase added after the league distributed its reference kit — not a book
+  stage, and additive to phases 2–8 rather than a continuation of them
 - Decimal phases (2.1, 2.2): urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: Base Logic** - Grid, movement rules, barrier quota, capture detection. No networking, no AI.
@@ -26,6 +28,7 @@ completion.
 - [x] **Phase 6: Security and Cryptography** - Commit-reveal protocol over SHA-256, nonce handling, Step-0 hardware declaration. *(All three §10.4 criteria measured PASS; the 2 security gaps verify-work found beyond the gate were closed by 06-05 and the gate re-measured.)*
 - [ ] **Phase 7: Reporting and Visualization Shell** - Gmail API reporting via OAuth 2.0, live GUI, replay viewer application.
 - [ ] **Phase 8: Submission and League Operations** - Two public repos, academic README, Git tag, league games.
+- [ ] **Phase 9: League-kit interop (`reference-v3`)** - Speak the league's distributed reference wire as a second, additive protocol, selected by `config/<role>/kit.json`. See [docs/PRD_kit_interop.md](../docs/PRD_kit_interop.md).
 
 ## Phase Details
 
@@ -261,6 +264,35 @@ Plans:
 - [ ] 08-97: Create/refresh `docs/phases/phase-8/{PRD,PLAN,TODO}.md` (phase triplet) at plan-phase
 - [ ] 08-99: On verify-work, mark all Phase 8 TODOs `[x]` in the phase triplet + root `docs/TODO.md`
 
+### Phase 9: League-kit interop (`reference-v3`)
+
+**Goal**: Speak the league's distributed reference wire as a second, additive protocol, so a
+series against a kit-conformant opponent is playable, settleable and reportable — without
+touching the v1.00 protocol and without any agent deciding anything that belongs to a human.
+**Depends on**: Phase 8 (published repos), Phase 7 (mail path + ledger), Phase 6 (commit-reveal), Phase 4 (language layer)
+**Requirements**: no new REQ family — re-satisfies BASE-*, NET-*, STRAT-*, LANG-*, SEC-*, SUB-* across a second wire
+**Triplet**: [docs/phases/phase-9/](../docs/phases/phase-9/) · **Mechanism PRD**: [docs/PRD_kit_interop.md](../docs/PRD_kit_interop.md) · **Runbook**: [KIT-LEAGUE-RUNBOOK.md](../docs/phases/phase-9/KIT-LEAGUE-RUNBOOK.md)
+**Success Criteria** (phase gate):
+
+  1. Every case of the kit's distributed vector suite reproduced as a passing fixture test under `tests/unit/kit/`, including the negative cases (divergent commit forms must NOT match)
+  2. A loopback six-sub-game series settles between our two role processes over the kit wire, with clean mutual audits and a validated four-file artifact bundle
+  3. Nothing about league day is decided by an agent — `kit.json` still ships `"protocol": "pursuit-v1"` and `"num_games_declared": null`, and `league.json`'s opponent slots are still `null`
+
+Plans:
+
+- [ ] 09-01: `config/{police,thief}/kit.json` (byte-identical, every leaf cited) + the fail-loud loader
+- [ ] 09-02: Wave 1 — canonical/locks/scent/messages/inbox/rules/transport/artifacts + the strategy bridge
+- [ ] 09-03: Wave 2 — records/audit, negotiate, the sub-game peer, the gateway, the report
+- [ ] 09-04: Wave 3 — the series driver, the per-role runtime, the `scripts/kit_*.py` shells
+- [ ] 09-05: The loopback series gate (criterion 2)
+- [x] 09-06: `docs/PRD_kit_interop.md` + the phase triplet + `KIT-LEAGUE-RUNBOOK.md` (the human procedure)
+- [ ] 09-96: Refresh the graphify graph after the code lands; commit `.planning/graphs/`
+- [x] 09-97: Create/refresh `docs/phases/phase-9/{PRD,PLAN,TODO}.md` (phase triplet) at plan-phase
+- [ ] 09-99: On verify-work, mark all Phase 9 TODOs `[x]` in the phase triplet + root `docs/TODO.md`
+
+**Human-only, and deliberately not a plan**: agreeing terms with an opponent, entering
+`num_games_declared` (rule 38), playing the counted series and sending the report (rule 35).
+
 ## Cross-cutting (every phase)
 
 These apply to all phases and are verified continuously, not in a single phase:
@@ -272,7 +304,7 @@ These apply to all phases and are verified continuously, not in a single phase:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9
 
 > **Progress reconciled 2026-08-17 by plan 08-02**, from each phase's own `NN-VERIFICATION.md` and
 > `GATE-N-MEASUREMENT.md`. Phases 4, 7 and 8 are shown **incomplete** because that is what their
@@ -289,3 +321,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 6. Security and Cryptography | 6/6 | Complete -- GATE-6 all 3 criteria PASS, 06-VERIFICATION.md `passed` 11/11 must-haves | 2026-08-09 |
 | 7. Reporting and Visualization Shell | 11/12 | **Executed, NOT verified.** 11 of 12 plans have SUMMARY files (07-00..07-09, 07-11); 07-10 is the phase's one `autonomous: false` plan and has not run. **No `07-VERIFICATION.md` exists** -- `/gsd:verify-work 7` has never run. `GATE-7-MEASUREMENT.md`: criterion 2 PASS, criterion 3 PASS, criterion 1 dry-run PASS + **live PENDING** (both shipped `reporting.json` files still read `dry_run`). REPORT-01..09 are therefore all held OPEN in REQUIREMENTS.md -- gate-measured is not phase-verified | - |
 | 8. Submission and League Operations | 2/14 | **In progress.** `08-PLAN-OUTLINE.md` defines 14 plans across 7 waves; 08-01 (the §17 + Table-5 audit gate, 86 rows, 32 GAPs registered in `docs/SUBMISSION-CHECKLIST.md`) and 08-02 (the project-wide tracker reconciliation) are executed. Plans 08-12/08-13/08-14 are `autonomous: false` -- publishing repos, playing league games and submitting are human-only, and 08-13 additionally needs 07-10 | - |
+| 9. League-kit interop (`reference-v3`) | 0/9 | **In progress (added 2026-08-23).** Not a book stage: an additive second wire for the league's distributed reference kit, opted into by `config/<role>/kit.json`'s `protocol` leaf, which still ships `pursuit-v1`. Wave 1 of `src/pursuit/kit/` is on disk with its tests under `tests/unit/kit/`. Plans 09-01..09-05 are agent work; agreeing terms, declaring games played, playing the counted series and sending the report are **human-only** and live in `docs/phases/phase-9/KIT-LEAGUE-RUNBOOK.md` | - |

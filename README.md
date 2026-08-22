@@ -454,6 +454,52 @@ the open ones cannot be forgotten. Its verdicts are narrated in
 
 ---
 
+## League-kit interop (Phase 9)
+
+The league distributes a reference implementation — a sparring peer, a SPEC, a vector suite and
+an example artifact bundle — that plays the same game over a **different wire** from the one
+phases 2–8 built. Same 7×7 board, same barrier quota, same capture families, same scoring table;
+different message shapes, a different hashing preimage, a sequential thief-first turn order and a
+different artifact grammar. Two conformant agents speaking different wires do not play a bad
+game, they play **no** game, and rule 35 then scores zero for **both** teams on the missing
+report.
+
+Phase 9 removes that failure mode by speaking the league's wire too. It is **additive**: a
+parallel package, `src/pursuit/kit/`, selected per role process by one config leaf.
+
+```jsonc
+// config/<role>/kit.json — byte-identical under config/police/ and config/thief/
+"protocol": "pursuit-v1"      // the wire phases 2-8 built (the SHIPPED value)
+"protocol": "reference-v3"    // the league kit's wire
+```
+
+Nothing in the v1.00 protocol is modified — `network/tools.py`, `envelope.py`, `handshake*.py`
+and `security/commit_pack.py` are untouched — and while the leaf reads `pursuit-v1` the presence
+of the kit package changes no behaviour at all. The opt-in is a human's edit on league day, not
+a default. Two more leaves are deliberately unfilled for the same reason: `num_games_declared`
+ships `null` and kit mode **refuses to start** while it is (rule 38 is an absolute
+disqualification, so the number can only be entered by a person), and `league.json`'s two
+opponent repo slots stay `null` until an opponent supplies them.
+
+Conformance is asserted against the kit's **own** distributed vectors, copied into
+`tests/unit/kit/vectors/` and attributed in the tests that read them — including the negative
+cases, where the published divergent commit constructions must **not** match ours. The kit clone
+itself is read-only third-party reference kept outside this repository: nothing in it is
+executed, installed or vendored.
+
+Rule 2 still holds on the new wire. The cop and the thief remain two processes with no shared
+runtime state, and the opponent is still given one address: a stateless **gateway**
+(`scripts/kit_gateway.py`) that forwards each inbound call to whichever seat owns the current
+sub-game. It holds a URL, not a board.
+
+| Document | What it covers |
+|---|---|
+| [`docs/PRD_kit_interop.md`](docs/PRD_kit_interop.md) | The mechanism: protocol surface, module map, the fourteen pinned decisions, risks |
+| [`docs/phases/phase-9/`](docs/phases/phase-9/) | The phase triplet and its gate |
+| [`docs/phases/phase-9/KIT-LEAGUE-RUNBOOK.md`](docs/phases/phase-9/KIT-LEAGUE-RUNBOOK.md) | The league-day procedure **for a human** — everything to agree in prose, the config edits, the launch order, the rehearsal, the report, and the failure playbook |
+
+---
+
 ## Companion repository
 
 Rule 49 requires the cop and the thief to be published as **two separate repositories**, each
@@ -498,6 +544,7 @@ any slot is empty, so a scored game cannot begin with rule 49 half-satisfied.
 | [`docs/SEGAL_GUIDELINES.md`](docs/SEGAL_GUIDELINES.md) | The engineering standard this repository is graded against |
 | [`docs/PRD.md`](docs/PRD.md) · [`docs/PLAN.md`](docs/PLAN.md) · [`docs/TODO.md`](docs/TODO.md) | Project-level requirements, design and task tracking |
 | `docs/PRD_<mechanism>.md` | One PRD per algorithm or central mechanism (§2.3) — the matrix mover, commit-reveal, the belief map, the scent map, deception, the MCP transport, the gatekeeper, the log/result artifacts, the display belief |
+| [`docs/PRD_kit_interop.md`](docs/PRD_kit_interop.md) | The league kit's `reference-v3` wire — the second, additive protocol of Phase 9 |
 | [`docs/PRD_rl_strategy.md`](docs/PRD_rl_strategy.md) | **Superseded** — the withdrawn run-1 design, retained under a banner because deleting a reversal hides it |
 | [`docs/phases/`](docs/phases/) | A PRD/PLAN/TODO triplet per phase, plus each phase's `GATE-N-MEASUREMENT.md` |
 | [`docs/STRATEGY.md`](docs/STRATEGY.md) · [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) | Strategy design notes and project orientation |

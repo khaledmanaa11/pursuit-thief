@@ -9,7 +9,7 @@ so that a search for `PASS` cannot land on a criterion nobody has finished.
 
 | Criterion | Measured half | Human half | Whose |
 |---|---|---|---|
-| 1 — two cross-linked public repos + tag | **BUILT + TAGGED PASS** | **PUBLISHED PENDING** — re-published after the D-83 history rebuild | 08-12 |
+| 1 — two cross-linked public repos + tag | **BUILT + TAGGED PASS** | **PUBLISHED PASS** — the D-83 history rebuild was force-pushed 2026-08-22 and the gate re-run | 08-12 |
 | 2 — academic README, screenshots, form PDF, per member | **README PASS** · **SCREENSHOTS PASS** | **FORM + SUBMISSION PENDING** | 08-14 |
 | 3 — ≥ 2 scored games vs different teams, reported with the commit hash | **MACHINERY PASS** | **GAMES PENDING** | 08-13 |
 
@@ -18,12 +18,17 @@ The three criterion verdicts, quoted verbatim from
 drift from the run that produced it (`tests/unit/test_gate8_record.py` re-reads them):
 
 ```
-criterion_1: BUILT+TAGGED PASS; PUBLISHED PENDING (08-12)
+criterion_1: BUILT+TAGGED PASS; PUBLISHED PASS
 criterion_2: README PASS; SCREENSHOTS PASS; FORM+SUBMISSION PENDING (08-14)
 criterion_3: MACHINERY PASS; GAMES PENDING (08-13, needs 07-10)
 ```
 
-**CRITERION 1 WENT BACK TO `PUBLISHED PENDING`, AND THAT IS THE GATE WORKING.**
+**CRITERION 1 IS BACK TO `PUBLISHED PASS` (2026-08-22).** The owner force-pushed the
+rebuilt, retagged outputs (`PUBLISH-RUNBOOK.md` steps 3–4) and the gate was re-run against
+them; the paragraph below records the PENDING interval it passed through, and why that
+interval was the gate working rather than failing.
+
+**CRITERION 1 WENT BACK TO `PUBLISHED PENDING`, AND THAT WAS THE GATE WORKING.**
 
 Both repositories were published on 2026-08-19 and the criterion read `PUBLISHED PASS`.
 They were then REBUILT with `--with-history` (D-83), and `--replace` recreates each
