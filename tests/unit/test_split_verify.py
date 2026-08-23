@@ -101,7 +101,8 @@ def test_absence_row_also_catches_a_planted_counter(tmp_path) -> None:
 def test_config_row_counts_both_seats_in_the_real_repository() -> None:
     row = verify_mod.config_row(REPO_ROOT)
     assert row.ok is True
-    assert "police 14" in row.detail and "thief 14" in row.detail
+    # 15 since Phase 9: kit.json joined the 14 files each seat already shipped.
+    assert "police 15" in row.detail and "thief 15" in row.detail
 
 
 def test_config_row_fails_when_a_seat_is_missing(tmp_path) -> None:

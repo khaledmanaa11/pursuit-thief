@@ -17,6 +17,6 @@ __version__ = VERSION
 #: exported, or exported after being deleted, fails that test rather than
 #: leaving a decorative list behind.
 __all__ = (
-    "config_keys", "constants", "gui", "main", "network", "sdk", "security",
+    "config_keys", "constants", "gui", "kit", "main", "network", "sdk", "security",
     "services", "shared", "strategy",
 )

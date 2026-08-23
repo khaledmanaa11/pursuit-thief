@@ -9,6 +9,11 @@
       "reason": "",
       "note": "CLOSED by 08-08. docs/PRD_display_belief.md is deliberately NOT cited: it governs what a view may CONTAIN (rules 8-9), not how the seven gui/ files render or replay, and citing it here would close this row with a document that answers a different question."
     },
+    "src/pursuit/kit": {
+      "prds": ["docs/PRD_kit_interop.md"],
+      "reason": "",
+      "note": "Phase 9. The league kit's wire (reference-v3), additive to the v1.00 protocol and selected by config/<role>/kit.json. Its PRD records the kit's protocol surface, the module map of src/pursuit/kit/, and every decision the kit left open and how each was pinned."
+    },
     "src/pursuit/network": {
       "prds": ["docs/PRD_mcp_transport.md"],
       "reason": "",

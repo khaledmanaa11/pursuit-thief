@@ -33,6 +33,7 @@ PKG_PREFIX = "src/pursuit/"
 INVENTORY_PACKAGES = (
     "src/pursuit",
     "src/pursuit/gui",
+    "src/pursuit/kit",
     "src/pursuit/network",
     "src/pursuit/sdk",
     "src/pursuit/security",
