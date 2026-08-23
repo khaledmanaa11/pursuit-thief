@@ -40,7 +40,13 @@ from live_send_core import live_params
 from pursuit.kit.canonical import game_id as derive_game_id
 from pursuit.kit.config import load_kit_config
 from pursuit.kit.outcome import scores_from, tie_score
-from pursuit.kit.report import load_series, send_result, series_commit, write_series_artifacts
+from pursuit.kit.report import (
+    load_series,
+    played_terms,
+    send_result,
+    series_commit,
+    write_series_artifacts,
+)
 from pursuit.services.reporting.league_ledger import record_league_game
 from pursuit.shared.config import load_game_params
 
@@ -140,7 +146,7 @@ def main(argv: list[str] | None = None, *, transport_builder=None) -> int:
         args.series_dir, summaries,
         groups=pair, group_blocks=_group_blocks(cfg, pair, ours, commit),
         scores=scores_from(params), tie_score=tie_score(params),
-        terms=cfg.terms.terms_dict(), confirmed=False,
+        terms=played_terms(args.series_dir, derive_game_id(*pair)), confirmed=False,
     )
     result_path = written[-1]
     try:
