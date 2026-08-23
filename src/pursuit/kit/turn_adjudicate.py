@@ -60,6 +60,7 @@ def apply_inbound(inbox: Inbox, engine: SubGameEngine, raw: dict, *, hint_max_wo
                 f"barriers, so this message is not a legal turn of either role")
         engine.observe_barrier(msg.barrier_placed)
         engine.observe_scent(msg.smell_grid)
+        observe_claim(engine, msg.capture_claim)
         words = len(msg.hint.split()) if msg.hint else 0
         if words > hint_max_words and not cap_noted:
             cap_noted = True
@@ -68,6 +69,24 @@ def apply_inbound(inbox: Inbox, engine: SubGameEngine, raw: dict, *, hint_max_wo
                          hint_max_words)
         applied.append(msg)
     return applied, cap_noted
+
+
+def observe_claim(engine: SubGameEngine, claim: list | None) -> None:
+    """Remember the cell the cop last claimed, for the brain bridge's Regime-A read.
+
+    On the reference wire the claim is the cop's OWN current cell on every police turn (fact
+    sheet D §3.2), so it is the one piece of rival position the wire hands the thief for
+    free. It is evidence, not physics: a claim off the board is logged and ignored rather
+    than refused, because answering it honestly (`caught: false`) already costs nothing and
+    ending the sub-game over it would be a technical loss the opponent could dispute.
+    """
+    if claim is None:
+        return
+    cell = (int(claim[0]), int(claim[1]))
+    if not engine.board.in_bounds(cell):
+        _log.warning("kit turn: capture claim %s is off the board -- ignored", list(claim))
+        return
+    engine.rival_claim = cell
 
 
 @dataclass

@@ -19,17 +19,48 @@ pass.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from pursuit.kit.artifact_schema import sign_group_block
-from pursuit.kit.artifacts import ArtifactSet
+from pursuit.kit.artifacts import ArtifactSet, config_name
 from pursuit.kit.bundle_check import validate_bundle
 from pursuit.kit.canonical import game_id as derive_game_id
 from pursuit.kit.canonical import game_uid as derive_game_uid
 from pursuit.kit.consensus import mutual_agreement
 from pursuit.kit.report_assemble import series_final, sign_result_file, summary_row
 
-__all__ = ["BundleInvalidError", "assemble_result", "write_series_artifacts"]
+__all__ = ["BundleInvalidError", "assemble_result", "played_terms", "write_series_artifacts"]
+
+
+def played_terms(directory: Path | str, game_id: str) -> dict:
+    """The 14 signed terms AS PLAYED, read back from the series' own config artifact.
+
+    THE REPORTER MUST NOT RE-READ `kit.json`. `game_uid` is derived from the terms,
+    and the runbook has a human edit that file between the last sub-game and the send
+    -- `protocol` back to `pursuit-v1`, and `setting` back if the arena was negotiated.
+    Terms taken from the live file at that moment derive a uid matching nothing the
+    series wrote: self-consistent across the two files this step produces, and wrong
+    exactly across the cross-team join the opponent checks (kit WARNINGS §2a, D9-8).
+    The config artifacts are the record of what the handshake actually agreed.
+
+    Raises
+    ------
+    FileNotFoundError
+        If sub-game 1's config artifact is absent: nothing recorded what was played.
+    KeyError
+        If that artifact carries no `terms` block.
+    """
+    path = Path(directory) / config_name(game_id, 1)
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"{path.name} is missing: the terms a report signs are the ones the series "
+            f"recorded, never the ones config/<role>/kit.json happens to hold at send time"
+        )
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if "terms" not in doc:
+        raise KeyError(f"{path.name} carries no 'terms' block to sign the report with")
+    return doc["terms"]
 
 
 class BundleInvalidError(RuntimeError):

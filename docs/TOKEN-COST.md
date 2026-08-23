@@ -70,18 +70,18 @@ the same recorded JSON, so no expected value is typed into a test either.
 
 | Where the input goes | decode call | bluff call |
 |---|---:|---:|
-| system prompt, characters | 1,560 | 1,474 |
+| system prompt, characters | 1,557 | 1,471 |
 | user half, mean characters | 149.7 | 66.0 |
 | **system share of input characters** | **91.2%** | **95.7%** |
-| shipped estimate, tokens reserved | 727.2 | 685.0 |
+| shipped estimate, tokens reserved | 726.3 | 684.0 |
 
 Hint sample: **79** real sentences from tracked `docs/phases/phase-5` wire logs, mean 48.7 characters, max 69.
 
 | Estimator calibration (`_estimate_tokens`) | Value |
 |---|---:|
-| estimated tokens per call | 706.1 |
+| estimated tokens per call | 705.2 |
 | measured tokens per call | 524.9 |
-| **estimate / measured** | **1.35x** |
+| **estimate / measured** | **1.34x** |
 | `max_tokens` ceiling as a share of the estimate | 42.5% |
 | measured output tokens per call | 19.1 |
 | sample | one live game (n=1), 23 provider calls |

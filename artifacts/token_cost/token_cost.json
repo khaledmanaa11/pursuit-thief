@@ -16,11 +16,11 @@
     "token_budget_per_series": 200000
   },
   "estimator_calibration": {
-    "estimated_tokens_per_call": 706.1012658227849,
+    "estimated_tokens_per_call": 705.1645569620252,
     "measured_output_per_call": 19.08695652173913,
     "measured_tokens_per_call": 524.8695652173913,
-    "output_ceiling_share_of_estimate": 0.4248682370657201,
-    "ratio_estimate_over_measured": 1.3452890253416214,
+    "output_ceiling_share_of_estimate": 0.42543261291017453,
+    "ratio_estimate_over_measured": 1.343504374596304,
     "sample": "one live game (n=1), 23 provider calls"
   },
   "live": {
@@ -67,17 +67,17 @@
   },
   "prompt_sizes": {
     "bluff": {
-      "estimated_tokens_mean": 685.0,
-      "system_chars": 1474,
-      "system_share_of_input_chars": 0.9571428571428572,
-      "system_words": 258,
+      "estimated_tokens_mean": 684.0,
+      "system_chars": 1471,
+      "system_share_of_input_chars": 0.9570592062459337,
+      "system_words": 257,
       "user_chars_mean": 66.0
     },
     "decode": {
-      "estimated_tokens_mean": 727.2025316455696,
-      "system_chars": 1560,
-      "system_share_of_input_chars": 0.9124157844080847,
-      "system_words": 270,
+      "estimated_tokens_mean": 726.3291139240506,
+      "system_chars": 1557,
+      "system_share_of_input_chars": 0.912261835010717,
+      "system_words": 269,
       "user_chars_mean": 149.74683544303798
     },
     "hint_sample": {

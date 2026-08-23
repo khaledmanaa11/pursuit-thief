@@ -105,7 +105,7 @@ canonical (sorted) order, with the value this project signs and its source:
 | 9 | `max_steps` | `35` | Table 15 row 3 (minimum) |
 | 10 | `min_center_intensity` | `0.5` | **kit** `sparring/config.py:65` — signed, but absent from the book's App. F table and from PARAMETERS |
 | 11 | `num_games` | `6` | **kit** `sparring/config.py:42` — `('fixed', 6)` |
-| 12 | `setting` | `"New York"` | Table 14 row 1 (negotiable) |
+| 12 | `setting` | `"Haifa"` (agreed with `salareen`, 2026-08-23; shipped `"New York"` until then) | Table 14 row 1 (negotiable) |
 | 13 | `smell_grid_size` | `5` | Table 16 row 3 (**fixed**) |
 | 14 | `thief_start` | `[3, 3]` | Table 13 row 5 (negotiable) |
 
@@ -153,7 +153,7 @@ Four counted files per series, named by `game_id` and `game_uid`:
 `declaration_<game_id>.json`, `config_<game_id>_g<NN>.json`, `log_<game_id>_g<NN>.json`,
 `result_<game_id>.json`. The result is the emailed report. Its **consensus signature** is
 computed over a scope with the release's *spaced* separators, signed **before** the signature
-key is inserted, and stored under the Hebrew key `חתימת_קונסנזוס_משותפת` (22 characters, two
+key is inserted, and stored under the Hebrew key `חתימת_קונסנזוס_משותפת` (21 characters: 19 Hebrew, two
 ASCII underscores, bare 64-hex value, no `sha256:` prefix) — or, in the English-keyed bundle, at
 `mutual_agreement.sha256`. The key must be **absent** from the preimage; insertion is last.
 

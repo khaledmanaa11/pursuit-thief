@@ -34,14 +34,19 @@ from pursuit.shared.scent_config import ScentModel
 from pursuit.shared.strategy_config import StrategyParams
 from pursuit.strategy.base import BrainBase
 from pursuit.strategy.beliefadapter import BeliefAdapter
+from pursuit.strategy.kitbrains import KIT_CHASER_NAME, KIT_EVADER_NAME, KitChaser, KitEvader
 from pursuit.strategy.naive import CHASER_COP_NAME, GREEDY_EVADER_NAME, ChaserCop, GreedyEvader
 from pursuit.strategy.valuebrain import VALUE_SEARCH_BRAIN_NAME, ValueSearchBrain
 
-# Explicit name -> class registry.
+# Explicit name -> class registry. The two `kit_*` brains (docs/PRD_kit_thief.md) search
+# the league kit's sequential, full-information rules; the three above them are the v1.00
+# simultaneous-move movers and anchors.
 _BRAIN_REGISTRY: dict[str, type[BrainBase]] = {
     VALUE_SEARCH_BRAIN_NAME: ValueSearchBrain,
     CHASER_COP_NAME: ChaserCop,
     GREEDY_EVADER_NAME: GreedyEvader,
+    KIT_EVADER_NAME: KitEvader,
+    KIT_CHASER_NAME: KitChaser,
 }
 
 #: Deterministic fallback for `belief.json`'s `belief.seed` when it is left

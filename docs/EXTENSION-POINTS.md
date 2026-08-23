@@ -23,7 +23,7 @@
 | **Contract** | `src/pursuit/strategy/base.py` — `BrainBase._pick_move` and `_decide_move`, plus the frozen `Observation` / `Decision` data contracts |
 | **Registration** | `src/pursuit/strategy/registry.py`, an explicit name → class dict |
 | **Selection** | `config/police/strategy.json` → `strategy.police_class` (thief: `config/thief/strategy.json`) |
-| **Implementations today** | `ValueSearchBrain` (the shipped matrix-game mover), `ChaserCop` and `GreedyEvader` (the fixed sparring anchors in `src/pursuit/strategy/naive.py`) |
+| **Implementations today** | `ValueSearchBrain` (the shipped matrix-game mover), `ChaserCop` and `GreedyEvader` (the fixed sparring anchors in `src/pursuit/strategy/naive.py`), and `KitChaser` / `KitEvader` (`src/pursuit/strategy/kitbrains.py`, the sequential-turn movers the `reference-v3` wire plays) |
 | **Proof the seam works** | `tests/integration/test_strategy_pluggable.py` swaps the brain through config alone |
 
 **To add a brain:** implement `BrainBase` in a new module under `src/pursuit/strategy/`,

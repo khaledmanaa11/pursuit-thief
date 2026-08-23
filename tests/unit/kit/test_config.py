@@ -34,7 +34,8 @@ def test_the_shipped_police_kit_json_loads(tmp_path) -> None:
     assert cfg.budgets.audit_wait == cfg.budgets.turn_timeout
     assert cfg.gateway.url_for("police").endswith(f"{cfg.port_for('police')}/mcp")
     assert cfg.artifact_dir.startswith("game_artifacts/")
-    assert cfg.members == ()
+    # The roster was filled by a human on 2026-08-23 (runbook Sec2.1): non-empty names only.
+    assert cfg.members and all(isinstance(m, str) and m for m in cfg.members)
 
 
 def test_the_group_id_is_security_jsons_team_code_not_a_kit_json_leaf(tmp_path) -> None:
@@ -55,7 +56,7 @@ def test_underscore_keys_are_documentation_and_are_never_read(tmp_path) -> None:
 
 @pytest.mark.parametrize("key", TOP_LEVEL)
 def test_a_missing_top_level_key_is_a_keyerror_naming_it(tmp_path, key: str) -> None:
-    """No leaf has a default -- not even `members`, which ships empty."""
+    """No leaf has a default -- not even `members`, which a human fills by hand."""
     with pytest.raises(KeyError) as excinfo:
         load_kit_config(kit_dir(tmp_path, without(key)))
     assert key in str(excinfo.value)

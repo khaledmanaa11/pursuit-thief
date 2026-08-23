@@ -77,6 +77,22 @@ def build_engine(cfg: KitConfig, role: Role | str) -> SubGameEngine:
         barriers_max=terms.barriers_max)
 
 
+def cop_barriers(engine: SubGameEngine) -> int:
+    """How many barriers THE COP has placed, whichever seat we hold.
+
+    `GameState.barriers_placed` is defined as the cop's running count
+    (`shared/state.py:26-28`), and that is the quantity the arena measured the
+    brains against (`training/kit_policies.py:125` passes
+    `quota - barriers_left`). Our own `barriers_placed` answers it only in the
+    police seat: `place_own_barrier` refuses for the thief, so a thief reading
+    its own counter sees 0 for the whole game and searches as though the cop
+    still held every barrier in the quota -- the "tested policy is not the
+    played policy" divergence `bridge_actions` warns about. The engine already
+    tracks the true figure as `opponent_barriers`.
+    """
+    return engine.barriers_placed if engine.role is Role.POLICE else engine.opponent_barriers
+
+
 def choose_action(brain, engine: SubGameEngine, step: int,
                   inference) -> tuple[str, Coord | None, Coord]:
     """Decide and APPLY one own half-turn; return `(token, barrier | None, cell we stood on)`.
@@ -88,9 +104,10 @@ def choose_action(brain, engine: SubGameEngine, step: int,
     stood = engine.position
     token, barrier = brain.decide(
         step=step, own_cell=stood, barriers=frozenset(engine.barriers),
-        barriers_placed=engine.barriers_placed, legal_tokens=tuple(engine.legal_moves()),
+        barriers_placed=cop_barriers(engine), legal_tokens=tuple(engine.legal_moves()),
         barrier_targets=tuple(engine.barrier_targets()),
-        rival_smell=parse_smell_grid(engine.rival_scent), inference=inference)
+        rival_smell=parse_smell_grid(engine.rival_scent), inference=inference,
+        rival_claim=engine.rival_claim)
     if barrier is not None:
         engine.place_own_barrier(barrier)
     engine.apply_own_move(token)

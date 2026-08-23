@@ -18,7 +18,7 @@ policy from the one that was tested. Both counts ride back to the caller, and
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pursuit.kit.bridge_physics import (
     STAY,
@@ -60,16 +60,37 @@ def run_brain(
     barriers_placed: int,
     scent_field,
     rules,
+    rival_cell: Coord | None = None,
+    opponent: str | None = None,
 ) -> Decision:
-    """This turn's `Decision`, through Regime B or a raw brain's own seam.
+    """This turn's `Decision`: Regime A on a known rival cell, else Regime B.
 
-    A `BeliefAdapter` is called with `known_cell=None` -- the kit transmits no
-    rival position, so Regime B is not a degraded mode here, it is the only
-    mode the wire shape admits. A raw brain gets the same `Observation` shape
-    `network/turn_language.choose_destination` builds, except that
-    `target_cell` is `estimate` (our own guess) and not a rival truth we do
-    not have.
+    REGIME A IS EXACT HERE, NOT SAMPLED. On the reference wire the rival's
+    cell is public in practice (the cop's `capture_claim` names its own cell;
+    the thief's smell grid peaks on its own cell), and the kit's order is
+    sequential -- the rival has ALREADY acted when we decide. So the adapter's
+    Regime-A pipeline, which predicts the rival one joint turn ahead and then
+    samples, would blur a fact into a guess; instead the belief map is
+    collapsed onto the cell (so the hint planner reads the truth) and the
+    wrapped brain is handed the exact state directly.
+
+    Without `rival_cell` a `BeliefAdapter` is called with `known_cell=None`
+    (Regime B) and a raw brain gets the `Observation` shape
+    `network/turn_language.choose_destination` builds, with `target_cell` =
+    `estimate`, our own guess. Raises ValueError when `rival_cell` arrives
+    without `opponent` naming the seat it belongs to.
     """
+    if rival_cell is not None:
+        if opponent not in ("cop", "thief"):
+            raise ValueError(f"run_brain: a known rival cell needs its seat, got {opponent!r}")
+        inner = brain
+        if isinstance(brain, BeliefAdapter):
+            brain.belief.observe_exact(tuple(rival_cell))
+            inner = brain.brain
+        exact = replace(state, **{opponent: tuple(rival_cell)})
+        obs = Observation(own_cell=own_cell, target_cell=tuple(rival_cell), blocked_mask=0,
+                          barriers_used=barriers_placed, turn_index=step)
+        return inner._decide_move(obs, exact)  # noqa: SLF001 (BrainBase's own seam)
     if isinstance(brain, BeliefAdapter):
         return brain.decide(
             state,

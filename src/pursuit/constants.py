@@ -59,6 +59,9 @@ class MoveSource(str, Enum):
     EXPLORATION = "exploration"
     """A deliberate off-policy draw during training; never used in a league game."""
 
+    SEARCH = "search"
+    """Chosen by depth-limited minimax over the kit's sequential rules (strategy/kitbrains)."""
+
 
 class Action(IntEnum):
     """Canonical 5-action space (STRAT-01); order is FROZEN -- never renumber."""

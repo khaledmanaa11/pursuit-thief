@@ -98,10 +98,10 @@ class FakeBrain:
         self.calls: list[dict] = []
 
     def decide(self, *, step, own_cell, barriers, barriers_placed, legal_tokens,
-               barrier_targets, rival_smell, inference):
+               barrier_targets, rival_smell, inference, rival_claim=None):
         self.calls.append({"step": step, "own_cell": own_cell, "legal": legal_tokens,
                            "targets": barrier_targets, "smell": rival_smell,
-                           "inference": inference})
+                           "inference": inference, "claim": rival_claim})
         self.last_state = GameState(
             **{self.seat: tuple(own_cell), OTHER_SEAT[self.seat]: tuple(own_cell)},
             barriers=frozenset(barriers), barriers_placed=barriers_placed, turn=step)

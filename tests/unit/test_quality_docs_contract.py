@@ -84,7 +84,7 @@ def test_the_extension_points_document_names_the_registered_brains():
     registry = common.read_tracked("src/pursuit/strategy/registry.py")
     text = common.read_tracked(EXTENSION)
     names = re.findall(r"^\s+(\w+_NAME): (\w+),", registry, flags=re.MULTILINE)
-    assert len(names) == 3, names
+    assert len(names) == 5, names
     for _, klass in names:
         assert klass in text, f"{klass} is registered but undocumented"
 

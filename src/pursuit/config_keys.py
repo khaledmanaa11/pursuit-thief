@@ -85,6 +85,11 @@ class StrategyKey(str, Enum):
     GROUP = "strategy"
     POLICE_CLASS = "police_class"
     THIEF_CLASS = "thief_class"
+    #: The brain the LEAGUE-KIT wire plays (docs/PRD_kit_thief.md). Separate from
+    #: police_class/thief_class because the two protocols have different RULES --
+    #: reference-v3 is sequential, v1.00 simultaneous -- so one selector cannot be
+    #: right for both, and sharing one silently regressed the v1.00 path.
+    KIT_CLASS = "kit_class"
     WEIGHTS_PATH = "weights_path"
     EPSILON_EVAL = "epsilon_eval"
     MAX_DECISION_MS = "max_decision_ms"

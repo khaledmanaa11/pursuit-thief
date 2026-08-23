@@ -19,12 +19,18 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 
 from pursuit.constants import MoveSource
+from pursuit.shared.strategy_config import StrategyParams
 from pursuit.strategy.base import Decision
 from pursuit.strategy.belief import BeliefMap
 from pursuit.strategy.beliefadapter import BeliefAdapter
 
 BOARD_SIZE = 7
 SCENT_WEIGHT = 4.0
+#: The kit mover `brain_bridge.kit_strategy` selects; any registered name works here.
+KIT_CLASS = "kit_evader"
+#: docs/PARAMETERS.md Table 16: source 0.9, decay 0.10 -- so a fresh emission reads 0.8.
+SCENT_SOURCE = 0.9
+SCENT_DECAY = 0.1
 
 
 def decision(move, barrier=None) -> Decision:
@@ -124,10 +130,20 @@ class _BluffContext:
     degrade_level: str
 
 
-def fake_cfg(board_size: int = BOARD_SIZE, scent_weight: float = SCENT_WEIGHT):
-    """An `AgentConfig`-shaped object: the three attributes `BrainBridge` reads."""
+def fake_cfg(board_size: int = BOARD_SIZE, scent_weight: float = SCENT_WEIGHT,
+             kit_class: str = KIT_CLASS):
+    """An `AgentConfig`-shaped object: the five attributes `BrainBridge` reads.
+
+    `strategy` is a real `StrategyParams` rather than a namespace because the
+    bridge selects the KIT's mover with `dataclasses.replace`
+    (`brain_bridge.kit_strategy`), which a `SimpleNamespace` does not support.
+    """
     return SimpleNamespace(
         params=SimpleNamespace(board_size=board_size),
         belief=SimpleNamespace(scent_weight=scent_weight),
         rules=SimpleNamespace(name="fake-rules"),
+        scent=SimpleNamespace(source=SCENT_SOURCE, decay=SCENT_DECAY),
+        strategy=StrategyParams(
+            brain_class="value_search", kit_class=kit_class, weights_path="",
+            epsilon_eval=0.0, max_decision_ms=50, leaf_mode="stock", relax_turn=0),
     )

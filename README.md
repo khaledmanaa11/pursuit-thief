@@ -336,6 +336,15 @@ is disqualifying.
    otherwise regret matching — a **mixed** strategy.
 4. Sample this seat's action from a seeded, logged RNG (`strategy/valuebrain.py`).
 
+**Two wires, two movers.** The four steps above describe the **v1.00** protocol, whose turns
+are *simultaneous* — which is why a payoff matrix is the right object. The league kit's
+`reference-v3` wire is *sequential* (the thief moves, then the police), so a matrix over joint
+actions would model a game neither side is playing; that wire is served by `KitChaser` /
+`KitEvader` in `strategy/kitbrains.py`, searching the sequential tree instead. Each path has
+its own selector in `config/<role>/strategy.json` — `police_class` / `thief_class` for v1.00,
+`kit_class` for the kit — so choosing one never silently changes the other. Neither mover has
+a language model on its path.
+
 Leaf values are bounded to `[-1, 1]`: capture `+1.0`, survival `-1.0`, and every
 non-terminal position `tanh(w · φ(s))` over a **15-feature** evaluation of the free-cell
 graph — distance, reachability, degree, territory, cycle rank, chokepoints, barrier and turn

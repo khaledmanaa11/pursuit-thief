@@ -1,8 +1,14 @@
-"""Our strategy layer behind the kit's hidden-position observation.
+"""Our strategy layer behind the kit's observation -- the Regime-B half.
 
 `build_turn_collaborators` is monkeypatched out in every case: this module is
 about what the BRIDGE does with a brain, not about which brain the config
 tree builds, and the real call loads providers and a registry.
+
+Every grid here is STALE (its maximum sits below the fresh-emission reading of
+0.8), so the wire gives no exact rival cell and the bridge plays Regime B, the
+path these cases have always pinned. The Regime-A half -- a fresh grid, or the
+cop's claim -- is `test_brain_bridge_regime.py`, and WHICH mover the config
+selects is `test_brain_bridge_build.py`.
 """
 
 from __future__ import annotations
@@ -28,19 +34,21 @@ OWN = (3, 3)
 LEGAL = ("MOVE:N", "MOVE:S", "MOVE:E", "MOVE:W", STAY)
 TARGETS = ((2, 3), (4, 3))
 HOT = (5, 2)
-SMELL = {HOT: 0.9, (5, 3): 0.6}
+#: One decay older than fresh (0.8): evidence about where the rival STOOD, not a position.
+SMELL = {HOT: 0.7, (5, 3): 0.4}
 
 
 @pytest.fixture
 def bridge(monkeypatch):
     """A police-seat bridge over a `FakeAdapter`, with a factory for others."""
 
-    def build(brain, role: str = "police", board_size: int = BOARD_SIZE):
+    def build(brain, role: str = "police", board_size: int = BOARD_SIZE, cfg=None):
         monkeypatch.setattr(
             module, "build_turn_collaborators",
-            lambda cfg: (brain, object(), fake_language()),
+            lambda cfg, **kw: (brain, object(), fake_language()),
         )
-        return BrainBridge(fake_cfg(), role, board_size, random.Random(17))
+        return BrainBridge(cfg if cfg is not None else fake_cfg(), role, board_size,
+                           random.Random(17))
 
     return build
 
@@ -162,7 +170,7 @@ def test_the_configured_scent_weight_is_the_one_used(bridge) -> None:
     """Never a literal in the bridge: `belief.json` owns the weighting."""
     obj = bridge(FakeAdapter(decision(OWN)))
     assert obj.cfg.belief.scent_weight == SCENT_WEIGHT
-    _decide(obj, rival_smell={HOT: 1.0})
+    _decide(obj, rival_smell={HOT: 0.5})
     posterior = obj.belief.posterior()
     others = BOARD_SIZE * BOARD_SIZE - 1
     assert posterior[HOT[0]][HOT[1]] == pytest.approx(

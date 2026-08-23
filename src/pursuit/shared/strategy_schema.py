@@ -14,6 +14,20 @@ training/run_evolve.py), never through this config surface.
 Every field here is an engineering default unless the field's own PRD entry
 says otherwise (project rule 1) -- none is claimed as a docs/PARAMETERS.md
 value.
+
+TWO BRAIN SELECTORS, ONE PER PROTOCOL, AND THAT IS NOT DUPLICATION.
+`brain_class` (from this role's `police_class`/`thief_class`) selects the mover
+for the **v1.00** protocol, whose turn is SIMULTANEOUS; `kit_class` selects the
+one for the league kit's `reference-v3` wire, whose turn is SEQUENTIAL and whose
+positions are public in practice (docs/PRD_kit_thief.md Sec1). The two rule sets
+need different movers, so one leaf cannot answer for both -- pointing the single
+leaf at the kit brains regressed eight v1.00 integration tests, which is how this
+split was found rather than guessed.
+
+`max_decision_ms` is read ONLY by the kit search brains (`strategy/kitbrains.py`);
+the v1.00 mover carries no per-turn clock. It is left in the one `[strategy]`
+group rather than moved, because a second timing group for one consumer would be
+the real duplication.
 """
 
 from dataclasses import dataclass
@@ -29,6 +43,7 @@ class StrategyParams:
     """Immutable container for every field the live decision path reads."""
 
     brain_class: str
+    kit_class: str
     weights_path: str
     epsilon_eval: float
     max_decision_ms: int
@@ -38,6 +53,7 @@ class StrategyParams:
 
 # (field_name, key, requirer, is_unit_interval [0, 1] range check)
 SCHEMA = [
+    ("kit_class", StrategyKey.KIT_CLASS, require_str, False),
     ("weights_path", StrategyKey.WEIGHTS_PATH, require_str, False),
     ("epsilon_eval", StrategyKey.EPSILON_EVAL, require_float, True),
     ("max_decision_ms", StrategyKey.MAX_DECISION_MS, require_int, False),

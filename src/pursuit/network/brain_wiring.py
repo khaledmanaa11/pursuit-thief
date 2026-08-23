@@ -49,16 +49,23 @@ def inner_brain(brain: BrainBase | BeliefAdapter) -> BrainBase:
 
 
 def build_turn_collaborators(
-    cfg,
+    cfg, *, strategy: StrategyParams | None = None,
 ) -> tuple[BrainBase | BeliefAdapter, ScentField, LanguageRuntime]:
     """`(brain, scent_field, language)` from one `AgentConfig` (04-12) --
     the one call `agent_lifecycle.default_context` makes for every real
     game, keeping that module under the 150-code-line gate. `cfg` is typed
     loosely (not `agent_wiring.AgentConfig`) only to avoid a needless
     import-order constraint; every attribute read below is one of that
-    dataclass's own fields."""
+    dataclass's own fields.
+
+    `strategy` overrides `cfg.strategy` for a caller playing a DIFFERENT
+    protocol from the v1.00 one this config was written for -- the league
+    kit's bridge passes the `kit_class` mover here (`kit/brain_bridge.py`,
+    docs/PRD_kit_thief.md). Omitted, the configured v1.00 mover is built, so
+    every existing caller is unchanged."""
     brain, scent_field = build_brain_and_scent(
-        engine_role="cop" if cfg.role == "police" else "thief", strategy=cfg.strategy,
+        engine_role="cop" if cfg.role == "police" else "thief",
+        strategy=strategy if strategy is not None else cfg.strategy,
         game_params=cfg.params, belief=cfg.belief, scent=cfg.scent,
     )
     language = build_language_runtime(

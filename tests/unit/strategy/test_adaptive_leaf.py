@@ -68,7 +68,7 @@ def test_forced_leaf_gate(default_params, mode, turn, placed, armed):
 
 def _write_config(tmp_path, leaf_mode="adaptive", relax_turn=10):
     payload = {"version": "1.10", "strategy": {
-        "thief_class": "value_search", "weights_path": "",
+        "thief_class": "value_search", "kit_class": "kit_evader", "weights_path": "",
         "epsilon_eval": 0.0, "max_decision_ms": 50,
         "leaf_mode": leaf_mode, "relax_turn": relax_turn,
     }}

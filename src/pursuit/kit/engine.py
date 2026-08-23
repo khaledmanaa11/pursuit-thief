@@ -80,6 +80,8 @@ class SubGameEngine:
         self.position: Cell = cell
         self.barriers: set[Cell] = set()
         self.rival_scent: dict[str, float] = {}
+        #: The cell the cop last CLAIMED -- on the reference wire, its own current cell.
+        self.rival_claim: Cell | None = None
         self.barriers_placed = 0
         self.opponent_barriers = 0
         self.step = 0

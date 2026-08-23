@@ -106,7 +106,9 @@ def test_n02_terms_missing_one_of_the_signed_fourteen():
 
 
 def test_n03_terms_that_do_not_value_equal_ours():
-    assert refuse(terms={**CFG.terms.terms_dict(), "setting": "Haifa"}) == "SPAR-N03"
+    # NOT "Haifa": that is the arena we ourselves signed from 2026-08-23 (agreed with
+    # `salareen`), so it no longer differs and this case would assert nothing.
+    assert refuse(terms={**CFG.terms.terms_dict(), "setting": "Tel Aviv"}) == "SPAR-N03"
 
 
 def test_terms_diff_beats_a_broken_signature():

@@ -2,9 +2,10 @@
   "version": "1.00",
   "strategy": {
     "police_class": "value_search",
+    "kit_class": "kit_chaser",
     "weights_path": "config/police/weights.json",
     "epsilon_eval": 0.0,
-    "max_decision_ms": 50,
+    "max_decision_ms": 1000,
     "leaf_mode": "stock",
     "relax_turn": 10
   }

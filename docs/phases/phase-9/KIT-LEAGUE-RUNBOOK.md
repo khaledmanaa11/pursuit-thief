@@ -37,13 +37,13 @@ one of those has burned a real window for somebody. Send the list, ask for their
 ### 1.1 The 14 signed terms — verbatim, with our values
 
 > `board_size: 7` · `smell_grid_size: 5` · `decay_per_step: 0.1` · `emit_intensity: 0.9` ·
-> `min_center_intensity: 0.5` · `max_steps: 35` · `barriers_max: 14` · `setting: "New York"` ·
+> `min_center_intensity: 0.5` · `max_steps: 35` · `barriers_max: 14` · `setting: "Haifa"` ·
 > `hint_max_words: 15` · `axis_origin_corner: "top-left"` · `axis_start_index: 0` ·
 > `thief_start: [3, 3]` · `cop_start: [0, 0]` · `num_games: 6`
 
 Say all fourteen, including the three that are easiest to leave implicit:
 
-- **`setting`** — `"New York"`. It is a signed term; a different arena is a different signature.
+- **`setting`** — `"Haifa"`. It is a signed term; a different arena is a different signature.
   (PARAMETERS Table 14 row 1, **negotiable** — so it genuinely may differ, and must be agreed.)
 - **`min_center_intensity`** — `0.5`. This one is **not in the course book at all**; it is the
   kit's own value (`sparring/config.py:65`). A team building only from the book will not have it,
@@ -94,7 +94,7 @@ Sources for the rest, if the opponent asks: `board_size` PARAMETERS Table 13 row
    `https://github.com/khaledmanaa11/pursuit-thief`. Rule 49 wants **four** links in both teams'
    JSON — ask for their two by URL, never guess them.
 9. **The Hebrew consensus key.** The signed report's signature lives under
-   **`חתימת_קונסנזוס_משותפת`** — 22 Hebrew characters and two ASCII underscores, value a bare
+   **`חתימת_קונסנזוס_משותפת`** — 19 Hebrew characters and two ASCII underscores (21 total), value a bare
    64-hex digest with **no** `sha256:` prefix, inserted **last**, i.e. **absent** from the
    preimage. The English-keyed bundle carries the same digest at `mutual_agreement.sha256`.
    Confirm which spelling their report signs; both are conformant and they are not interchangeable
@@ -138,7 +138,7 @@ diff config/police/kit.json config/thief/kit.json && echo IDENTICAL
 | `protocol` | `"pursuit-v1"` | `"reference-v3"` | The opt-in to the kit wire. While it reads `pursuit-v1` the seats do not answer the four kit tools at all |
 | `num_games_declared` | `null` | the honest number of games this pair has played | **Rule 38.** The loader supplies no default and kit mode **refuses to start** while it is null. Take the number from [../phase-7/GAMES-PLAYED-RECONSTRUCTION.md](../phase-7/GAMES-PLAYED-RECONSTRUCTION.md) and the two `config/<role>/games_played.json` counters — **not** from memory, and never from an agent |
 | `members` | `[]` | the roster | Goes into `declaration_<game_id>.json` (PARAMETERS line 165) |
-| `terms.setting` | `"New York"` | whatever was agreed in §1.1 | Negotiable, and signed — if it changed, it changes here |
+| `terms.setting` | `"Haifa"` | whatever was agreed in §1.1 | Negotiable, and signed — if it changed, it changes here |
 
 Everything else in that file is already the agreed value with its citation in `_sources`. If a
 term must change, change it **here** and never in code; the loader cross-checks the terms against

@@ -22,7 +22,11 @@ real step and standing still never silently resolves to standing still.
 
 from __future__ import annotations
 
+import logging
+
 from pursuit.constants import Direction
+
+_log = logging.getLogger(__name__)
 
 Coord = tuple[int, int]
 Grid = list[list[float]]
@@ -46,6 +50,9 @@ _ENGINE_ROLE = {"police": "cop", "cop": "cop", "thief": "thief"}
 
 #: Neutral likelihood -- mirrors `strategy/belief_scent._NEUTRAL` exactly.
 _NEUTRAL = 1.0
+
+#: Slack under the fresh-emission intensity, for the model's 3-decimal rounding.
+_FRESH_SLACK = 1e-6
 
 
 def engine_role(role: str) -> str:
@@ -149,3 +156,41 @@ def smell_likelihood(smell: dict[Coord, float], board_size: int, weight: float) 
     for cell, value in smell.items():
         grid[cell[0]][cell[1]] += weight * (value / total)
     return grid
+
+
+def fresh_argmax(smell: dict[Coord, float], fresh: float) -> Coord | None:
+    """The cell the rival stands on NOW, read from its own smell grid, or None.
+
+    Under the reference model the emitting cell carries exactly `emit - decay` after the one
+    decay that precedes transmission (`kit/scent.py`: 0.9 -> 0.8 under the signed terms), and
+    every cell emitted on an earlier turn has decayed at least once more. So the grid's
+    maximum equals `fresh` if and only if the sender emitted THIS turn, and it sits on the
+    sender's current cell. A lower maximum means an absent or foreign model and the caller
+    stays in Regime B. Raises ValueError on a non-positive `fresh`.
+    """
+    if fresh <= 0.0:
+        raise ValueError(f"fresh_argmax: fresh intensity must be > 0, got {fresh}")
+    cell = hottest(smell)
+    if cell is None or smell[cell] < fresh - _FRESH_SLACK:
+        return None
+    return cell
+
+
+def rival_cell(role: str, claim: Coord | None, smell: dict[Coord, float],
+               fresh: float) -> Coord | None:
+    """The opponent's EXACT cell this turn when the wire gives it away, else None.
+
+    The thief reads the cop's `capture_claim` -- the cop's own current cell on every police
+    turn (fact sheet D §3.2) -- and cross-checks it against the cop's fresh smell argmax,
+    logging a disagreement (a cop whose claim and trail differ is lying about one of them).
+    The cop reads the thief's fresh smell argmax. Raises ValueError on an unknown `role`.
+    """
+    seat = engine_role(role)
+    smelled = fresh_argmax(smell, fresh)
+    if seat == "thief" and claim is not None:
+        cell = (int(claim[0]), int(claim[1]))
+        if smelled is not None and smelled != cell:
+            _log.warning("kit bridge: the cop claims %s but its trail is freshest at %s",
+                         list(cell), list(smelled))
+        return cell
+    return smelled

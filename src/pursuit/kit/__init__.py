@@ -16,6 +16,7 @@ __all__ = (
     "board",
     "brain_bridge",
     "bridge_actions",
+    "bridge_estimate",
     "bridge_physics",
     "budgets",
     "bundle_check",

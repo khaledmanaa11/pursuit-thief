@@ -42,6 +42,7 @@ from pursuit.kit.report_summary import (
 from pursuit.kit.report_write import (
     BundleInvalidError,
     assemble_result,
+    played_terms,
     write_series_artifacts,
 )
 
@@ -52,6 +53,7 @@ __all__ = [
     "UnsettledSubGameError",
     "assemble_result",
     "load_series",
+    "played_terms",
     "send_result",
     "series_commit",
     "summary_name",

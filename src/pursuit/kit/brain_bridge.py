@@ -1,10 +1,16 @@
-"""Our strategy layer behind the kit's hidden-position observation.
+"""Our strategy layer behind the kit's observation -- Regime A when the wire
+gives the rival's cell away, Regime B when it does not.
 
-The kit never puts the rival's cell on the wire (fact sheet D Sec7: "there is
-nothing for a brain to cheat with"). Our `BeliefAdapter` already has a name
-for that -- **Regime B**, `known_cell=None` -- so this bridge invents no mode:
-it pins the adapter to the one it already owns and feeds it the single piece
-of rival evidence the kit does transmit, the smell grid.
+The kit never puts the rival's cell on the wire AS A FIELD (fact sheet D Sec7:
+"there is nothing for a brain to cheat with"), but in practice both cells are
+public every turn: the cop's `capture_claim` names its own current cell, and
+each side's transmitted smell grid peaks on the cell it stands on
+(`bridge_physics.fresh_argmax`). `bridge_physics.rival_cell` reads whichever
+applies to our seat; when it yields a cell the brain plays Regime A on it --
+exactly, not sampled (`bridge_actions.run_brain`) -- and when it yields none
+the bridge falls back to the adapter's own **Regime B**, `known_cell=None`,
+fed the smell grid as a likelihood (`bridge_estimate`). Nothing is invented:
+every cell read here arrived on the wire from the opponent itself.
 
 WHAT THE OPPONENT'S SEAT HOLDS IN THE `GameState` WE BUILD. `GameState`
 requires both cells and under `reference-v3` we have exactly one of them. The
@@ -31,9 +37,11 @@ an empty grid is an exact no-op.
 from __future__ import annotations
 
 import random
+from dataclasses import replace
 
 from pursuit.kit.bridge_actions import run_brain, to_wire
-from pursuit.kit.bridge_physics import Coord, engine_role, hottest, smell_likelihood
+from pursuit.kit.bridge_estimate import estimate, fold_smell
+from pursuit.kit.bridge_physics import Coord, engine_role, rival_cell
 from pursuit.network.brain_wiring import build_turn_collaborators, inner_brain
 from pursuit.shared.inference import Inference
 from pursuit.shared.state import GameState
@@ -41,6 +49,26 @@ from pursuit.strategy.beliefadapter import BeliefAdapter
 
 #: The other seat's `GameState` field name, for the Regime-B placeholder.
 _OPPONENT = {"cop": "thief", "thief": "cop"}
+
+
+def kit_strategy(strategy):
+    """`strategy` with the KIT's mover selected -- `kit_class`, not `brain_class`.
+
+    The two protocols have different rules (reference-v3 is sequential and its
+    positions are public; v1.00 is simultaneous), so each carries its own brain
+    selector and this bridge plays the kit's one. Nothing else in the params
+    changes, so the weights path, the leaf mode and the decision budget are the
+    configured ones. Raises AttributeError naming the leaf when `kit_class` is
+    absent -- a kit process with no kit mover must not silently play the v1.00
+    one, which is the regression this split exists to prevent.
+    """
+    kit_class = getattr(strategy, "kit_class", None)
+    if not kit_class:
+        raise AttributeError(
+            "strategy.json carries no 'kit_class': the league-kit wire needs its own "
+            "mover (docs/PRD_kit_thief.md); the v1.00 'police_class'/'thief_class' "
+            "selects a simultaneous-turn brain and is not it")
+    return replace(strategy, brain_class=kit_class)
 
 
 class BrainBridge:
@@ -71,7 +99,10 @@ class BrainBridge:
         self.cfg = cfg
         self.board_size = board_size
         self.rng = rng
-        self.brain, self.scent_field, self.language = build_turn_collaborators(cfg)
+        self.brain, self.scent_field, self.language = build_turn_collaborators(
+            cfg, strategy=kit_strategy(cfg.strategy))
+        #: What a fresh emission reads after its one pre-transmission decay (Regime A).
+        self.fresh = round(cfg.scent.source - cfg.scent.decay, 3)
         self.fallbacks = 0
         self.dropped_barriers = 0
         self.last_state: GameState | None = None
@@ -103,6 +134,7 @@ class BrainBridge:
         barrier_targets: tuple[Coord, ...],
         rival_smell: dict[Coord, float],
         inference: Inference | None,
+        rival_claim: Coord | None = None,
     ) -> tuple[str, Coord | None]:
         """One half-turn: `(move_token, barrier_cell | None)`.
 
@@ -110,20 +142,27 @@ class BrainBridge:
         than recomputed here -- this module owns no physics, so it cannot
         disagree with the engine about what was legal. `last_state` is left
         holding the state this call built, for `HintBridge.compose`.
+
+        `rival_claim` is the cop's last `capture_claim`. When it -- or, for
+        the cop seat, the thief's fresh smell argmax -- gives the rival's
+        exact cell, the brain plays Regime A on it (`bridge_actions.run_brain`);
+        otherwise the estimate below stands in and Regime B is played.
         """
-        estimate = self._estimate(rival_smell, own_cell)
+        known = rival_cell(self.role, rival_claim, rival_smell, self.fresh)
+        guess = known if known is not None else estimate(self.belief, rival_smell, own_cell)
         state = GameState(
-            **{self.role: tuple(own_cell), _OPPONENT[self.role]: estimate},
+            **{self.role: tuple(own_cell), _OPPONENT[self.role]: guess},
             barriers=frozenset(barriers),
             barriers_placed=barriers_placed,
             turn=step,
         )
         self.last_state = state
-        self._fold_smell(rival_smell)
+        fold_smell(self.belief, rival_smell, self.board_size, self.cfg.belief.scent_weight)
         decision = run_brain(
             self.brain, state=state, inference=inference, own_cell=tuple(own_cell),
-            estimate=estimate, step=step, barriers_placed=barriers_placed,
+            estimate=guess, step=step, barriers_placed=barriers_placed,
             scent_field=self.scent_field, rules=self.cfg.rules,
+            rival_cell=known, opponent=_OPPONENT[self.role],
         )
         action = to_wire(
             decision, role=self.role, own_cell=tuple(own_cell),
@@ -132,28 +171,3 @@ class BrainBridge:
         self.fallbacks += action.fallbacks
         self.dropped_barriers += action.dropped_barriers
         return action.token, action.barrier
-
-    def _estimate(self, rival_smell: dict[Coord, float], own_cell: Coord) -> Coord:
-        """Our own best guess at the rival's cell -- see the module docstring
-        for why this is never truth and is read by nothing that scores a move.
-
-        Belief argmax first; else the hottest smelled cell; else our own cell,
-        the one cell we are certain is on the board and not a barrier.
-        """
-        belief = self.belief
-        if belief is not None:
-            return belief.argmax()
-        return hottest(rival_smell) or tuple(own_cell)
-
-    def _fold_smell(self, rival_smell: dict[Coord, float]) -> None:
-        """Multiply the rival smell grid into the belief map as a likelihood.
-
-        A raw brain has no map to fold into and is skipped; an empty grid is
-        an exact no-op by `smell_likelihood`'s own construction.
-        """
-        belief = self.belief
-        if belief is None or not rival_smell:
-            return
-        belief.update(
-            smell_likelihood(rival_smell, self.board_size, self.cfg.belief.scent_weight)
-        )
