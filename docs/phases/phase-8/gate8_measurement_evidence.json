@@ -7,7 +7,7 @@
     "outputs": {
       "police": {
         "clean_worktree": true,
-        "commit_count": 585,
+        "commit_count": 590,
         "cross_link": {
           "banner_lines": 23,
           "banner_present": true,
@@ -24,27 +24,25 @@
           "urls_match_league_config": true
         },
         "exists": true,
-        "head": "24ea0e1",
+        "head": "a1a991b",
         "publication": {
-          "all_remotes_are_https": true,
-          "branch_pushed": true,
-          "local_main": "24ea0e1e6c638f648de4b124fa2ffd81a729605b",
-          "origin_main": "24ea0e1e6c638f648de4b124fa2ffd81a729605b",
-          "remote_count": 1,
-          "remote_urls": [
-            "https://github.com/khaledmanaa11/pursuit-police.git"
-          ],
+          "all_remotes_are_https": false,
+          "branch_pushed": false,
+          "local_main": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
+          "origin_main": "refs/remotes/origin/main",
+          "remote_count": 0,
+          "remote_urls": [],
           "tag_push_locally_unverifiable": true
         },
-        "remote_count": 1,
+        "remote_count": 0,
         "role": "police",
         "root": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-police",
         "rule50": {
-          "PLAN": 103,
-          "PRD": 16,
+          "PLAN": 104,
+          "PRD": 17,
           "README": 1,
-          "TODO": 10,
-          "config": 28
+          "TODO": 11,
+          "config": 30
         },
         "tag": {
           "annotated": true,
@@ -55,14 +53,14 @@
           "name": "v1.00",
           "points_at_head": true,
           "pushed": false,
-          "target_commit": "24ea0e1e6c638f648de4b124fa2ffd81a729605b",
-          "tree_file_count": 1080
+          "target_commit": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
+          "tree_file_count": 1259
         },
-        "tracked_file_count": 1080
+        "tracked_file_count": 1259
       },
       "thief": {
         "clean_worktree": true,
-        "commit_count": 585,
+        "commit_count": 590,
         "cross_link": {
           "banner_lines": 23,
           "banner_present": true,
@@ -79,27 +77,25 @@
           "urls_match_league_config": true
         },
         "exists": true,
-        "head": "080d135",
+        "head": "8fcdf40",
         "publication": {
-          "all_remotes_are_https": true,
-          "branch_pushed": true,
-          "local_main": "080d13516e50b5bd2068bf5a044c7e95c72cf70d",
-          "origin_main": "080d13516e50b5bd2068bf5a044c7e95c72cf70d",
-          "remote_count": 1,
-          "remote_urls": [
-            "https://github.com/khaledmanaa11/pursuit-thief.git"
-          ],
+          "all_remotes_are_https": false,
+          "branch_pushed": false,
+          "local_main": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
+          "origin_main": "refs/remotes/origin/main",
+          "remote_count": 0,
+          "remote_urls": [],
           "tag_push_locally_unverifiable": true
         },
-        "remote_count": 1,
+        "remote_count": 0,
         "role": "thief",
         "root": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-thief",
         "rule50": {
-          "PLAN": 103,
-          "PRD": 16,
+          "PLAN": 104,
+          "PRD": 17,
           "README": 1,
-          "TODO": 10,
-          "config": 28
+          "TODO": 11,
+          "config": 30
         },
         "tag": {
           "annotated": true,
@@ -110,25 +106,25 @@
           "name": "v1.00",
           "points_at_head": true,
           "pushed": false,
-          "target_commit": "080d13516e50b5bd2068bf5a044c7e95c72cf70d",
-          "tree_file_count": 1080
+          "target_commit": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
+          "tree_file_count": 1259
         },
-        "tracked_file_count": 1080
+        "tracked_file_count": 1259
       }
     },
     "published": {
       "evidence_that_nothing_was_published": {
-        "police": 1,
-        "thief": 1
+        "police": 0,
+        "thief": 0
       },
       "owner": "08-12 (human)",
       "verdict": "PENDING",
       "why": "creating a GitHub repository and pushing to it needs an account, a consent screen and an irreversible outward call; no agent may do it"
     },
-    "published_verdict": "PASS",
+    "published_verdict": "PENDING",
     "tag_name": "v1.00",
     "tag_name_is_derived_from": "src/pursuit/shared/version.py VERSION",
-    "verdict": "BUILT+TAGGED PASS; PUBLISHED PASS"
+    "verdict": "BUILT+TAGGED PASS; PUBLISHED PENDING (08-12)"
   },
   "criterion_2_academic_readme_and_submission_form": {
     "criterion": "2 -- academic README, screenshots, submission form PDF, per member",
@@ -138,13 +134,13 @@
         "academic_sections_expected": 6,
         "missing_academic_942_headings": [],
         "missing_segal_21_headings": [],
-        "readme_bytes": 33644
+        "readme_bytes": 36658
       },
       "thief": {
         "academic_sections_expected": 6,
         "missing_academic_942_headings": [],
         "missing_segal_21_headings": [],
-        "readme_bytes": 33643
+        "readme_bytes": 36657
       }
     },
     "readme_sections_verdict": "PASS",
@@ -244,7 +240,7 @@
     "unchanged_by_this_measurement": true
   },
   "gate": "GATE-8 (submission gate, .planning/ROADMAP.md Phase 8)",
-  "generated_at": "2026-08-21T13:06:30.050845+00:00",
+  "generated_at": "2026-08-23T00:17:48.867211+00:00",
   "no_remote_command_was_issued": {
     "clean": true,
     "network_verb_hits_in_this_package": {}

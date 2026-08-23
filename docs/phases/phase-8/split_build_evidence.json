@@ -1,24 +1,24 @@
 [
   {
-    "commit": "24ea0e1e6c638f648de4b124fa2ffd81a729605b",
-    "copied": 1079,
+    "commit": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
+    "copied": 1258,
     "excluded": [],
-    "generated": "2026-08-20T15:30:27Z",
+    "generated": "2026-08-23T00:08:05Z",
     "history": {
       "carried": true,
-      "cloned_commits": 584,
+      "cloned_commits": 589,
       "pruned": []
     },
     "path": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-police",
     "role": "police",
     "rows": [
       {
-        "detail": "rev-list --count HEAD = 585; expected 585 (584 from the source, plus the submission import commit)",
+        "detail": "rev-list --count HEAD = 590; expected 590 (589 from the source, plus the submission import commit)",
         "name": "development history preserved",
         "ok": true
       },
       {
-        "detail": "parent d1ec862 IS known to the source and HEAD 24ea0e1 is not -- the import commit must be new and must sit directly on the source's history",
+        "detail": "parent 63b67f7 IS known to the source and HEAD a1a991b is not -- the import commit must be new and must sit directly on the source's history",
         "name": "history rooted in the source repository",
         "ok": true
       },
@@ -28,12 +28,12 @@
         "ok": true
       },
       {
-        "detail": "README.md carries the split banner for role=police (33644 bytes read)",
+        "detail": "README.md carries the split banner for role=police (36658 bytes read)",
         "name": "rule-49 cross-link block present",
         "ok": true
       },
       {
-        "detail": "exit 0; scanned 566 tracked .py files under ['src/', 'tests/', 'training/']; violations 0 (a scan of 0 files is a vacuous pass and fails this row)",
+        "detail": "exit 0; scanned 707 tracked .py files under ['src/', 'tests/', 'training/']; violations 0 (a scan of 0 files is a vacuous pass and fails this row)",
         "name": "line-limit (<=150 code lines)",
         "ok": true
       },
@@ -43,12 +43,12 @@
         "ok": true
       },
       {
-        "detail": "tracked config files: police 14; thief 14; counters carried: 0",
+        "detail": "tracked config files: police 15; thief 15; counters carried: 0",
         "name": "both seats' config shipped (D-77)",
         "ok": true
       },
       {
-        "detail": "README 1; config 28; PRD 16; PLAN 103; TODO 10",
+        "detail": "README 1; config 30; PRD 17; PLAN 104; TODO 11",
         "name": "rule 50 inventory",
         "ok": true
       },
@@ -68,35 +68,35 @@
         "ok": true
       },
       {
-        "detail": "exit 0; 2658 passed, 0 failed; coverage 97.42% against fail_under 85.0% (a run of 0 tests fails this row)",
+        "detail": "exit 0; 3744 passed, 0 failed; coverage 97.72% against fail_under 85.0% (a run of 0 tests fails this row)",
         "name": "pytest --cov",
         "ok": true
       }
     ],
-    "source_commit": "d1ec862",
-    "staged": 1080,
+    "source_commit": "63b67f7",
+    "staged": 1259,
     "verdict": "pass"
   },
   {
-    "commit": "080d13516e50b5bd2068bf5a044c7e95c72cf70d",
-    "copied": 1079,
+    "commit": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
+    "copied": 1258,
     "excluded": [],
-    "generated": "2026-08-20T15:30:27Z",
+    "generated": "2026-08-23T00:08:05Z",
     "history": {
       "carried": true,
-      "cloned_commits": 584,
+      "cloned_commits": 589,
       "pruned": []
     },
     "path": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-thief",
     "role": "thief",
     "rows": [
       {
-        "detail": "rev-list --count HEAD = 585; expected 585 (584 from the source, plus the submission import commit)",
+        "detail": "rev-list --count HEAD = 590; expected 590 (589 from the source, plus the submission import commit)",
         "name": "development history preserved",
         "ok": true
       },
       {
-        "detail": "parent d1ec862 IS known to the source and HEAD 080d135 is not -- the import commit must be new and must sit directly on the source's history",
+        "detail": "parent 63b67f7 IS known to the source and HEAD 8fcdf40 is not -- the import commit must be new and must sit directly on the source's history",
         "name": "history rooted in the source repository",
         "ok": true
       },
@@ -106,12 +106,12 @@
         "ok": true
       },
       {
-        "detail": "README.md carries the split banner for role=thief (33643 bytes read)",
+        "detail": "README.md carries the split banner for role=thief (36657 bytes read)",
         "name": "rule-49 cross-link block present",
         "ok": true
       },
       {
-        "detail": "exit 0; scanned 566 tracked .py files under ['src/', 'tests/', 'training/']; violations 0 (a scan of 0 files is a vacuous pass and fails this row)",
+        "detail": "exit 0; scanned 707 tracked .py files under ['src/', 'tests/', 'training/']; violations 0 (a scan of 0 files is a vacuous pass and fails this row)",
         "name": "line-limit (<=150 code lines)",
         "ok": true
       },
@@ -121,12 +121,12 @@
         "ok": true
       },
       {
-        "detail": "tracked config files: police 14; thief 14; counters carried: 0",
+        "detail": "tracked config files: police 15; thief 15; counters carried: 0",
         "name": "both seats' config shipped (D-77)",
         "ok": true
       },
       {
-        "detail": "README 1; config 28; PRD 16; PLAN 103; TODO 10",
+        "detail": "README 1; config 30; PRD 17; PLAN 104; TODO 11",
         "name": "rule 50 inventory",
         "ok": true
       },
@@ -146,13 +146,13 @@
         "ok": true
       },
       {
-        "detail": "exit 0; 2658 passed, 0 failed; coverage 97.42% against fail_under 85.0% (a run of 0 tests fails this row)",
+        "detail": "exit 0; 3744 passed, 0 failed; coverage 97.72% against fail_under 85.0% (a run of 0 tests fails this row)",
         "name": "pytest --cov",
         "ok": true
       }
     ],
-    "source_commit": "d1ec862",
-    "staged": 1080,
+    "source_commit": "63b67f7",
+    "staged": 1259,
     "verdict": "pass"
   }
 ]
