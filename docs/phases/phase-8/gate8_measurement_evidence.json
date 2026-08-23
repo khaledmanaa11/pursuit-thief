@@ -26,15 +26,17 @@
         "exists": true,
         "head": "a1a991b",
         "publication": {
-          "all_remotes_are_https": false,
-          "branch_pushed": false,
+          "all_remotes_are_https": true,
+          "branch_pushed": true,
           "local_main": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
-          "origin_main": "refs/remotes/origin/main",
-          "remote_count": 0,
-          "remote_urls": [],
+          "origin_main": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
+          "remote_count": 1,
+          "remote_urls": [
+            "https://github.com/khaledmanaa11/pursuit-police.git"
+          ],
           "tag_push_locally_unverifiable": true
         },
-        "remote_count": 0,
+        "remote_count": 1,
         "role": "police",
         "root": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-police",
         "rule50": {
@@ -79,15 +81,17 @@
         "exists": true,
         "head": "8fcdf40",
         "publication": {
-          "all_remotes_are_https": false,
-          "branch_pushed": false,
+          "all_remotes_are_https": true,
+          "branch_pushed": true,
           "local_main": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
-          "origin_main": "refs/remotes/origin/main",
-          "remote_count": 0,
-          "remote_urls": [],
+          "origin_main": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
+          "remote_count": 1,
+          "remote_urls": [
+            "https://github.com/khaledmanaa11/pursuit-thief.git"
+          ],
           "tag_push_locally_unverifiable": true
         },
-        "remote_count": 0,
+        "remote_count": 1,
         "role": "thief",
         "root": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-thief",
         "rule50": {
@@ -114,17 +118,17 @@
     },
     "published": {
       "evidence_that_nothing_was_published": {
-        "police": 0,
-        "thief": 0
+        "police": 1,
+        "thief": 1
       },
       "owner": "08-12 (human)",
       "verdict": "PENDING",
       "why": "creating a GitHub repository and pushing to it needs an account, a consent screen and an irreversible outward call; no agent may do it"
     },
-    "published_verdict": "PENDING",
+    "published_verdict": "PASS",
     "tag_name": "v1.00",
     "tag_name_is_derived_from": "src/pursuit/shared/version.py VERSION",
-    "verdict": "BUILT+TAGGED PASS; PUBLISHED PENDING (08-12)"
+    "verdict": "BUILT+TAGGED PASS; PUBLISHED PASS"
   },
   "criterion_2_academic_readme_and_submission_form": {
     "criterion": "2 -- academic README, screenshots, submission form PDF, per member",
@@ -240,7 +244,7 @@
     "unchanged_by_this_measurement": true
   },
   "gate": "GATE-8 (submission gate, .planning/ROADMAP.md Phase 8)",
-  "generated_at": "2026-08-23T00:17:48.867211+00:00",
+  "generated_at": "2026-08-23T03:43:07.587174+00:00",
   "no_remote_command_was_issued": {
     "clean": true,
     "network_verb_hits_in_this_package": {}
