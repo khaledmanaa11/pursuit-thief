@@ -1,0 +1,1315 @@
+{
+  "_schema": "Per-sub-game log: every step of both sides sealed commit-reveal, disclosed after the game. `step`, `sub_game` and `role` sit inside the signed payload. Static team metadata is not repeated here - it lives in the declaration; join by game_uid. Nonces are secrets.token_hex(16): a guessable one would let an opponent open a commit before we reveal it, and the commitment would hide nothing.",
+  "schema_version": "1.1",
+  "game_id": "khm-mn17-vs-s82kma9e",
+  "game_uid": "aefe2544-05e7-8e6a-c338-9b2925d75610",
+  "links": {
+    "declaration": "declaration_khm-mn17-vs-s82kma9e.json",
+    "config": "config_khm-mn17-vs-s82kma9e_g<NN>.json",
+    "log": "log_khm-mn17-vs-s82kma9e_g<NN>.json",
+    "result": "result_khm-mn17-vs-s82kma9e.json"
+  },
+  "sub_game_number": 3,
+  "summary": {
+    "sub_game_number": 3,
+    "group_id": "khm-mn17",
+    "role": "police",
+    "result": "survival",
+    "steps": 34,
+    "audit": {
+      "passed": true,
+      "verified_steps": 36,
+      "failed_steps": [],
+      "skipped": false
+    }
+  },
+  "records": [
+    {
+      "payload": {
+        "step": 0,
+        "type": "system_spec",
+        "sub_game_number": 3,
+        "group_name": "khm-mn17",
+        "model": "claude-haiku-4-5",
+        "code_version": "1.00",
+        "num_games_declared": 0,
+        "spec": {
+          "os": "Windows-10-10.0.26200-SP0",
+          "cpu_type": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+          "cpu_cores": 12,
+          "ram_gb": 15.7,
+          "gpu_type": "none",
+          "vram_gb": 0.0
+        }
+      },
+      "nonce": "55a3188075c558be6e43a30a014fea85",
+      "commit": "9bee092e5be04f8ae2e914cec5ae90f09b0242c0c4edaedbea17dfd0a2230f70"
+    },
+    {
+      "payload": {
+        "step": 1,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 1];barriers=[]",
+        "position": [
+          0,
+          1
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently positioned near the center of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "075ed3ed22a923b267374c19bb9d5247",
+      "commit": "074bfd9e7c1fed2719cc15ed263328172176d25957d54ed24a093ebc8f25b286"
+    },
+    {
+      "payload": {
+        "step": 2,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 1];barriers=[[0, 0]]",
+        "position": [
+          0,
+          1
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the center of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "48170a510525c4f9d70e065d873b9764",
+      "commit": "19e7fd62e895e49722c46f962ad2edad46720775af53762ed789c8f1ae7ee9e1"
+    },
+    {
+      "payload": {
+        "step": 3,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 1];barriers=[[0, 0]]",
+        "position": [
+          1,
+          1
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the eastern edge of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "61d8e9d56378747d166bbf5f3ccafe8d",
+      "commit": "19a897c5a619982bc7d9bf23ede067f32a1d4bbba340d4461e097a3740d7fe8a"
+    },
+    {
+      "payload": {
+        "step": 4,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the east part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "b51498208ad96648fe1e6e20c7d85a6f",
+      "commit": "95c4100b33ecc4f6a75f9088e3966f9510b4318c42a3ee19b34e5980bfe5ac9a"
+    },
+    {
+      "payload": {
+        "step": 5,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the south part of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "0bfc60e0683582fa8c4dd95e1998e762",
+      "commit": "4692db3e7b25ab407ae32a64323df472638c14f6c3f622af3a0bd2581afa3759"
+    },
+    {
+      "payload": {
+        "step": 6,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 3];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          1,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the south part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "0324bf81dd1f33f585d189ce973fc2a8",
+      "commit": "1a8e395b589418eded5501633183ab7253490f7e0c682f36f51d8d1e1eb97360"
+    },
+    {
+      "payload": {
+        "step": 7,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 4];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          1,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am positioned near the central area of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "25c5ebaa43fb8bfac6be08573a0ebcb6",
+      "commit": "77e4d6d0668ec5aadc7a5c67d16f2eab14ba8082cfc6dd56fda66298066ab204"
+    },
+    {
+      "payload": {
+        "step": 8,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 4];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          2,
+          4
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently near the center part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "dc2a1ec9c5fdb7c8308c76d111054d83",
+      "commit": "41388164a3c7e0fccd5ce04ea8dba98fc446f0e2e3c9b1ec7f988cef418f6d6f"
+    },
+    {
+      "payload": {
+        "step": 9,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 4];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am currently positioned near the center part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "f52ed8b9fee45ac7ef308e81d5a2e02c",
+      "commit": "c3ee8bbd46253c9302ee02d25d53187439a2ebc6305154679826ae0e17b50840"
+    },
+    {
+      "payload": {
+        "step": 10,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 4];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "cc064669daf00829fc4d209c2a85e735",
+      "commit": "a915cbe081caa8a664a54e81fa310e373a894d13406b3178105263237f010acb"
+    },
+    {
+      "payload": {
+        "step": 11,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 4];barriers=[[0, 0], [2, 2], [2, 4]]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "I am currently near the center part of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "4babf29fa44b9bdd64b6e13496d23f3e",
+      "commit": "8a9913d605a03bd472735d90ea6485a62f160d349b429158ecfc5c78fcd17947"
+    },
+    {
+      "payload": {
+        "step": 12,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 3];barriers=[[0, 0], [2, 2], [2, 4]]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "I am currently positioned near the center of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "69de54629032c63cec688b2e73c2feca",
+      "commit": "c5cd30199c6838e4dff1711f580c92a83b13fafe0ee6f3ca506d208faee9362d"
+    },
+    {
+      "payload": {
+        "step": 13,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 3];barriers=[[0, 0], [2, 2], [2, 4]]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "I am currently positioned near the north part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "5dc6bb35dbbcfd189bcf3bea4f5136a0",
+      "commit": "53b5eb9f584ce92b36e5ba65b77027a13e9ca071bcf1a9109935b5f4c08cd065"
+    },
+    {
+      "payload": {
+        "step": 14,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northern edge of this grid.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "258f5d84c05eb4e6fadf86854ffdbb63",
+      "commit": "ad3f199dc99bdcca9841f3b4ef6ee7e89b0802b103c018dcd3f7e771c520b79b"
+    },
+    {
+      "payload": {
+        "step": 15,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "efdbb250c2904a9fe9378fb019bb871c",
+      "commit": "2aaff7afda45a349d158153a4463f83c69a7974c025d957d46e42ffab0b54bed"
+    },
+    {
+      "payload": {
+        "step": 16,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "f22979d0d67f21ad637395b8e5626d1c",
+      "commit": "5ce8b35ee09f86a441bf5122fcde39836ae3c6645d97256bf882d81c8188ea8f"
+    },
+    {
+      "payload": {
+        "step": 17,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          4,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the north part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "42885d507ab53ec307452568f0b4e9dc",
+      "commit": "fe75c9f7e67c7acec382c04e53f4938d7441a2ffe25210f287e04a0bd6db93c2"
+    },
+    {
+      "payload": {
+        "step": 18,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          4,
+          3
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "9557e4da4bd53b9019fbc3e922672ce6",
+      "commit": "578a53879520cb8736a32b53b613940349641f838cde2af9d28c8237e158fa0a"
+    },
+    {
+      "payload": {
+        "step": 19,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          4,
+          3
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "cd8f3e1b850f44c11931918827f2b8e6",
+      "commit": "7cf7442d7fe3b334f9221168f02b0fb646b6dc47ae726afe7c304cf1332de751"
+    },
+    {
+      "payload": {
+        "step": 20,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 4];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          4,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "8c7b6d89bcc92143c298c4ed1e542a22",
+      "commit": "142f027ef4d3f907d8462eb65b1eddfd92e0915d7402fdb0a57c31a0d4ba8aa9"
+    },
+    {
+      "payload": {
+        "step": 21,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          4,
+          5
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northern edge of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "7e92ed4b07b04b556cbbdd7206bf3381",
+      "commit": "5594895a34dc2176177387096964bec53a0f1ae7e91bb1e508f445919cc3dced"
+    },
+    {
+      "payload": {
+        "step": 22,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          4,
+          6
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the north part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "8d406760d43531c682ea230de006f662",
+      "commit": "3a0db9fc66752825e81a1e5736e35b39b3f0be8aa9122d2861f3508a0c2ef329"
+    },
+    {
+      "payload": {
+        "step": 23,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          4,
+          6
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned in the northern region of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "b4d11fddcc25187fba6940c5aa00aa00",
+      "commit": "047061d42277f08fe896c16fec12f000c85606b15f524216a3a117456d6bfe49"
+    },
+    {
+      "payload": {
+        "step": 24,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          3,
+          6
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "I am currently positioned near the eastern edge of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "04f9771150138d3c59850ea3d424646f",
+      "commit": "a32b8c9b416a4ec201ecc1b42dadcff69b414d8d54113b2568ea68c04ab1ea63"
+    },
+    {
+      "payload": {
+        "step": 25,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          3,
+          6
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am positioned near the center of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "97b7f0407a2b9629dc357670a1e23c8d",
+      "commit": "5cdeaadf29bac10a385cb06fa4bb3ca5b984cf86125c8c4af1f835c0563be6bd"
+    },
+    {
+      "payload": {
+        "step": 26,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northern edge of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "3bb600f9d3c577da79a5d02f5a4ddb5d",
+      "commit": "0138d0380d15f2bfe752577fa1cf31f48d4b5e26ccbf870d19463f12ba1a9ce4"
+    },
+    {
+      "payload": {
+        "step": 27,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "e17369278903cb810ae0fa73d1da9503",
+      "commit": "ed80ea331bcfd1021e9c162155669cb45fecca202d882054a274162edd2d04b7"
+    },
+    {
+      "payload": {
+        "step": 28,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the center of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "af4b63faf5e3c427b4f0066e219aa33d",
+      "commit": "f948abc55cb150002652d4704055feebb1b29f6422c02f00063b1ceefcd6b0e2"
+    },
+    {
+      "payload": {
+        "step": 29,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 4];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southern edge of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "1299dd4f3f59d324d0f96e4839af22c4",
+      "commit": "306360e7018a52064b01a606e34280136ed5da373d72865fd478f0b363014809"
+    },
+    {
+      "payload": {
+        "step": 30,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "a29a6c33d056cad71e6df6b4b45f2b27",
+      "commit": "9bc9b1813642f2795cfdb73c707f032bce43070737b22246ca9198b5c375896c"
+    },
+    {
+      "payload": {
+        "step": 31,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the south part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "16dbe9b0f4725d5ba0607ee725552d01",
+      "commit": "79a8322c7db448358bdbb0e0f6384c1888ad952c29c6c83073ce6e0fb18df24a"
+    },
+    {
+      "payload": {
+        "step": 32,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [3, 6], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the south part of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "4974965798f81a4116221c590cfe8c78",
+      "commit": "2a80be6fca783e7d881077e54abbed9469c77c376ec39999f0578ac7bdd0f2f0"
+    },
+    {
+      "payload": {
+        "step": 33,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [3, 6], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "8b38c0a7e87a34090621116d1a075c23",
+      "commit": "a518b0c6487cc055f5bf93137704c34ca6b8ac8627663c417accba09e19a1729"
+    },
+    {
+      "payload": {
+        "step": 34,
+        "role": "police",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [3, 4], [3, 6], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the north part of the board.",
+        "verdict": "placed_barrier"
+      },
+      "nonce": "97ab8ef8fa42bafe04d3327f2d8fcf15",
+      "commit": "f1282cea71a47dea45f215240781b22bae68915cae8b554090a89317bcdf655c"
+    }
+  ],
+  "opponent_records": [
+    {
+      "payload": {
+        "step": 0,
+        "type": "system_spec",
+        "sub_game_number": 3,
+        "group_name": "s82kma9e",
+        "model": "template",
+        "code_version": "copthief-sparring/0.1.0",
+        "num_games_declared": 0,
+        "spec": {
+          "os": "any",
+          "cpu_type": "unspecified",
+          "cpu_cores": 0,
+          "ram_gb": 0,
+          "gpu_type": "none",
+          "vram_gb": 0
+        },
+        "github_commit": "421a8bb70c4651e0d35b7950f9393acc4914f44b"
+      },
+      "nonce": "eb6b56f0fd99fe57b9beafd85d493a15",
+      "commit": "daae01cd91b46b953319736132a2dc3c2b4fc0de332376b4066345f5607c3b7f"
+    },
+    {
+      "payload": {
+        "step": 1,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 3];barriers=[]",
+        "position": [
+          4,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am somewhere in the southern middle district",
+        "verdict": "moved"
+      },
+      "nonce": "21a4047c5d14001c3e14d2c808f366cc",
+      "commit": "d4492c56505cca1506a3b91cfe2c654e14e813bc86cc835fea3eeb26ffe98bae"
+    },
+    {
+      "payload": {
+        "step": 2,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[5, 3];barriers=[]",
+        "position": [
+          5,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "Still around the southern middle side of town",
+        "verdict": "moved"
+      },
+      "nonce": "a2081057f6d312c6a4821482ef109c9c",
+      "commit": "d1ce349c383a20ba37f8d86a6e9f652b99cf6054d8711c439e17de932784dd8b"
+    },
+    {
+      "payload": {
+        "step": 3,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[5, 4];barriers=[[0, 0]]",
+        "position": [
+          5,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "The southern western streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "3be17bf65cf83e2e912193ae9a209220",
+      "commit": "09cc5b078241bbf329462cda1d8607e0f785624d6e511a6b642c8d8fe0e38bc1"
+    },
+    {
+      "payload": {
+        "step": 4,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[5, 5];barriers=[[0, 0]]",
+        "position": [
+          5,
+          5
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "The northern western streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "71511cb8a5b77103300948dc4f50f2bf",
+      "commit": "c35a0483cab0ab21ad1da560acb45c2043c87327386d12ef46f23643d2d26189"
+    },
+    {
+      "payload": {
+        "step": 5,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 5];barriers=[[0, 0]]",
+        "position": [
+          4,
+          5
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "Still around the southern eastern side of town",
+        "verdict": "moved"
+      },
+      "nonce": "225f59a3612787b510ed513a74f57e10",
+      "commit": "1512f569e174421b8ef004c78afb2f0a7f408faed54fb02448d93d5c6bb29d07"
+    },
+    {
+      "payload": {
+        "step": 6,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[4, 5];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          4,
+          5
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "The southern eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "fd6a06d7cd68f20405c997ae37011baf",
+      "commit": "2c5d0d13a26fd57b705313f9462213ad293f198acad0cde76888287f5f796e9d"
+    },
+    {
+      "payload": {
+        "step": 7,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "Still around the central eastern side of town",
+        "verdict": "moved"
+      },
+      "nonce": "6494cfcf13f533bac12450482875b0fb",
+      "commit": "3701e62c12a9604305ffa6de8bac9242fff249ead1a38dd5a03f37700b44a58b"
+    },
+    {
+      "payload": {
+        "step": 8,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 5];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          3,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "Still around the central middle side of town",
+        "verdict": "moved"
+      },
+      "nonce": "0996c2416fe3bd97b47969d1d8127342",
+      "commit": "100f15c90a6fb864fee70d2d135479f8cd55d2e6cbb93aeb1be3bf45b48408e2"
+    },
+    {
+      "payload": {
+        "step": 9,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 6];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          3,
+          6
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "Passing the central eastern market",
+        "verdict": "moved"
+      },
+      "nonce": "47655afbb996e63ed52a1cc4d748e9dc",
+      "commit": "238d03264d9fb898c96913ac2bec52945f28c44c22f6849fb2852535ca7720a4"
+    },
+    {
+      "payload": {
+        "step": 10,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 6];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          2,
+          6
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "Still around the central eastern side of town",
+        "verdict": "moved"
+      },
+      "nonce": "b3d4caa7b4143de966b17e5c5bf983ec",
+      "commit": "947757e06527058156368bf5cd5acfce57cb5519803a10888c97689f3b46653c"
+    },
+    {
+      "payload": {
+        "step": 11,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 6];barriers=[[0, 0], [2, 2]]",
+        "position": [
+          1,
+          6
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "Passing the central eastern market",
+        "verdict": "moved"
+      },
+      "nonce": "5dcea4a90211c4fdf1580052c4bf5f88",
+      "commit": "a770b3f37a4b42f792a701709012308f9652a3c536960584675ac975756aa221"
+    },
+    {
+      "payload": {
+        "step": 12,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 5];barriers=[[0, 0], [2, 2], [2, 4]]",
+        "position": [
+          1,
+          5
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "The northern eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "5d13cb921ff1febc4a95f36c8b0d4e29",
+      "commit": "57f3aa1fe7f2854e744fd720f3376817bc38b7c9bf386534fdb8973b6cac520e"
+    },
+    {
+      "payload": {
+        "step": 13,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [2, 2], [2, 4]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "Heading through the northern eastern quarter now",
+        "verdict": "moved"
+      },
+      "nonce": "f878e1dffbcd6c16e4e2958042b8a816",
+      "commit": "75f474856d6236e663aec00db65f0748962a9f086757df1ce2a5ecd12cb0aa1a"
+    },
+    {
+      "payload": {
+        "step": 14,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [2, 2], [2, 4]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "Still around the northern eastern side of town",
+        "verdict": "moved"
+      },
+      "nonce": "b73b3d22e0e5638e365eddb8192ee721",
+      "commit": "e269ca27c0dd4d212294adc36fd068020d9285f534f3caba85571021f51a3466"
+    },
+    {
+      "payload": {
+        "step": 15,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          0,
+          6
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "Heading through the northern eastern quarter now",
+        "verdict": "moved"
+      },
+      "nonce": "69945333589c345bd3ab3e614b2f7393",
+      "commit": "067214ac956cafa4527c6d40089c849c8f1151311a88201578cda9f894efa2f1"
+    },
+    {
+      "payload": {
+        "step": 16,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          0,
+          6
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "Heading through the northern eastern quarter now",
+        "verdict": "moved"
+      },
+      "nonce": "641fc70c07bac6b96b15bf77bd7bbca1",
+      "commit": "1a65bd8c5915ef74abe75d9326f3e76592ff77fdf79413922708bb2423829331"
+    },
+    {
+      "payload": {
+        "step": 17,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          1,
+          6
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "The northern eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "918aaa2e867253cf852132a7ef50adf4",
+      "commit": "540be81db16aae5c315e55cab4d092208c4c3412a1d3e1f73b8cb3dcd5454b6e"
+    },
+    {
+      "payload": {
+        "step": 18,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          1,
+          5
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "The southern western streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "b667a8b289860d1e1c38f6f30d0f3d53",
+      "commit": "90672e1f37caf510cd83ec0e6abbe57459264839475855fbadbbf44a1dbc231f"
+    },
+    {
+      "payload": {
+        "step": 19,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4]]",
+        "position": [
+          2,
+          5
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am somewhere in the central eastern district",
+        "verdict": "moved"
+      },
+      "nonce": "b25c1573e968dd67dcc80d8b3642e1f0",
+      "commit": "119f834eb25aec91bf7a7e241110ccc3e1b25773ba47a404d7ca781e8f68f388"
+    },
+    {
+      "payload": {
+        "step": 20,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          2,
+          5
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "Heading through the southern eastern quarter now",
+        "verdict": "moved"
+      },
+      "nonce": "5f990b0fac527953a7479cd9ec1f9e5f",
+      "commit": "d9196413544108a20736902ba9f6973f0bf73eb4eedef9852436ea9e723d0d15"
+    },
+    {
+      "payload": {
+        "step": 21,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          2,
+          6
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "The central eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "2a4c55b089b2c104c2fe5b2a3e166106",
+      "commit": "e53ca8fa12f45bfb4c5e4b758a121a0af640a5ffbe52cd18d597cb007ad17af7"
+    },
+    {
+      "payload": {
+        "step": 22,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          2,
+          6
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "Passing the central eastern market",
+        "verdict": "moved"
+      },
+      "nonce": "bc79ef2b829ff31c8a166f2ae51d9b29",
+      "commit": "ff7b072ae296084ffd5f139b9adcfd308b9e567ffdca1efcb34078b3c2fd8342"
+    },
+    {
+      "payload": {
+        "step": 23,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 6];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          1,
+          6
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "The northern eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "99aabd53e40da5b6c28d4aed8224aee7",
+      "commit": "d48634bdf1c3e1da1b441ebfd3ae5f9a92d94052d061a593b9cfacc1858dbdab"
+    },
+    {
+      "payload": {
+        "step": 24,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          1,
+          5
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "Still around the southern western side of town",
+        "verdict": "moved"
+      },
+      "nonce": "a64ae67d2288ba0342bc1339eea52d76",
+      "commit": "d359411013c9e6ac21be7eae5898df13025ed4070ffa6d40dc5d06e4a96ff257"
+    },
+    {
+      "payload": {
+        "step": 25,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "I am somewhere in the northern eastern district",
+        "verdict": "moved"
+      },
+      "nonce": "23023e21c9a0a97086f51db383cee28c",
+      "commit": "bcea34bae66d17b623efc89a5d2fb5911164359d2a0dc4aff430419bcebf312f"
+    },
+    {
+      "payload": {
+        "step": 26,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 4];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          0,
+          4
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "The northern eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "eab8a76ad23234f333a65b103f45dcb8",
+      "commit": "08224a1d3da863d5c81c901d50d9634bf2a29e62392344c0ac996a0fca40a51b"
+    },
+    {
+      "payload": {
+        "step": 27,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 3];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2]]",
+        "position": [
+          0,
+          3
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "Passing the northern middle market",
+        "verdict": "moved"
+      },
+      "nonce": "90faf7aed5306a82993f251c0a7ade03",
+      "commit": "17897a92b2ca913460f8c94bb0b7714f6e97bcc8f1e27bd2c61266f14b51c432"
+    },
+    {
+      "payload": {
+        "step": 28,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 2];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          0,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "Passing the northern middle market",
+        "verdict": "moved"
+      },
+      "nonce": "b4f9fcf23d4e3e6e9489cc9a33f5bd1d",
+      "commit": "8207c6cb7b87c328b94fa5613c8d10d9dd2781408afc796319ea34785c42a6de"
+    },
+    {
+      "payload": {
+        "step": 29,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "Heading through the northern middle quarter now",
+        "verdict": "moved"
+      },
+      "nonce": "60557ba211b260931d0cda11bfe1d7e6",
+      "commit": "3c76cd4ec10a32ec719b6447a0d6292b41f92225338ce881c5a0f260ca1b4c29"
+    },
+    {
+      "payload": {
+        "step": 30,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 1];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          1,
+          1
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "Passing the northern western market",
+        "verdict": "moved"
+      },
+      "nonce": "5e93347a7ca2fa2c046827978b4f464d",
+      "commit": "902190b10003e16c1a63858e411a59ef7950ac99f875ed28062bf303712c76ed"
+    },
+    {
+      "payload": {
+        "step": 31,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 1];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          0,
+          1
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "The southern eastern streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "eab2d38881aaa7207027adba01937061",
+      "commit": "d1c44e244d58bbd2f8f7595b88ee167021d4f6b07c09af5cf6a494ae98ede16c"
+    },
+    {
+      "payload": {
+        "step": 32,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[0, 1];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [4, 2], [4, 5]]",
+        "position": [
+          0,
+          1
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "I am somewhere in the northern western district",
+        "verdict": "moved"
+      },
+      "nonce": "13204c9b29c1425dea7f3ffcc313b8af",
+      "commit": "228f9617103cb03d4da6a828d3858576013d57b2550eef88ffa2ca1174ed3d95"
+    },
+    {
+      "payload": {
+        "step": 33,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[1, 1];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [3, 6], [4, 2], [4, 5]]",
+        "position": [
+          1,
+          1
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am somewhere in the northern western district",
+        "verdict": "moved"
+      },
+      "nonce": "a3e6e535a117fdc41cc7c5833a3585b2",
+      "commit": "056f641e6c7ace5ae3e63f0d5581f937fcb32deab87e7fb245907d21554e7484"
+    },
+    {
+      "payload": {
+        "step": 34,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[2, 1];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [3, 6], [4, 2], [4, 5]]",
+        "position": [
+          2,
+          1
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "Heading through the central western quarter now",
+        "verdict": "moved"
+      },
+      "nonce": "3711d3c926ce8f2bb176911240c9c41c",
+      "commit": "6e09fd81817ecdffe192d7511a5d773b5b6098b84f9824d57fafd5e8703b5e06"
+    },
+    {
+      "payload": {
+        "step": 35,
+        "role": "thief",
+        "sub_game": 3,
+        "state": "grid=7x7;self=[3, 1];barriers=[[0, 0], [1, 3], [2, 2], [2, 4], [3, 4], [3, 6], [4, 2], [4, 5]]",
+        "position": [
+          3,
+          1
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "The northern western streets are quiet tonight",
+        "verdict": "moved"
+      },
+      "nonce": "a1869bc4f14320feeaf904bca2e48b8e",
+      "commit": "7d5cb082d8dcfe079a265132b0c401eac78204867577929cff16bb35228c7f99"
+    }
+  ]
+}

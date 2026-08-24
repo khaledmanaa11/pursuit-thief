@@ -1,0 +1,223 @@
+{
+  "_schema": "Final series result - the binding report. EMAIL THE COMPACT CANONICAL BYTES, never this pretty-print. The aggregate is derived from the sub-game rows, not restated. The league block states whether this series is counted; the league fields under `final_result` are armed only when it is.",
+  "schema_version": "1.1",
+  "game_id": "khm-mn17-vs-s82kma9e",
+  "game_uid": "aefe2544-05e7-8e6a-c338-9b2925d75610",
+  "links": {
+    "declaration": "declaration_khm-mn17-vs-s82kma9e.json",
+    "config": "config_khm-mn17-vs-s82kma9e_g<NN>.json",
+    "log": "log_khm-mn17-vs-s82kma9e_g<NN>.json",
+    "result": "result_khm-mn17-vs-s82kma9e.json"
+  },
+  "report_type": "final_game_result",
+  "groups": [
+    "khm-mn17",
+    "s82kma9e"
+  ],
+  "num_sub_games": 6,
+  "sub_games": [
+    {
+      "sub_game_number": 1,
+      "roles": {
+        "khm-mn17": "police",
+        "s82kma9e": "thief"
+      },
+      "result": "capture",
+      "winner_group": "khm-mn17",
+      "tie": false,
+      "steps": 16,
+      "tokens": {
+        "khm-mn17": 19187,
+        "s82kma9e": 0
+      },
+      "score": {
+        "khm-mn17": 20,
+        "s82kma9e": 5
+      },
+      "log_files": {
+        "khm-mn17": "log_khm-mn17-vs-s82kma9e_g01.json",
+        "s82kma9e": "log_khm-mn17-vs-s82kma9e_g01.json"
+      },
+      "audit": {
+        "log_verified": true,
+        "tampered": false
+      },
+      "github_commit": {
+        "khm-mn17": "f7057d68453c23f3d6999cefce74e348f58fe120"
+      }
+    },
+    {
+      "sub_game_number": 2,
+      "roles": {
+        "khm-mn17": "thief",
+        "s82kma9e": "police"
+      },
+      "result": "survival",
+      "winner_group": "khm-mn17",
+      "tie": false,
+      "steps": 35,
+      "tokens": {
+        "khm-mn17": 41674,
+        "s82kma9e": 0
+      },
+      "score": {
+        "khm-mn17": 10,
+        "s82kma9e": 5
+      },
+      "log_files": {
+        "khm-mn17": "log_khm-mn17-vs-s82kma9e_g02.json",
+        "s82kma9e": "log_khm-mn17-vs-s82kma9e_g02.json"
+      },
+      "audit": {
+        "log_verified": true,
+        "tampered": false
+      },
+      "github_commit": {
+        "khm-mn17": "f7057d68453c23f3d6999cefce74e348f58fe120"
+      }
+    },
+    {
+      "sub_game_number": 3,
+      "roles": {
+        "khm-mn17": "police",
+        "s82kma9e": "thief"
+      },
+      "result": "survival",
+      "winner_group": "s82kma9e",
+      "tie": false,
+      "steps": 34,
+      "tokens": {
+        "khm-mn17": 41580,
+        "s82kma9e": 0
+      },
+      "score": {
+        "khm-mn17": 5,
+        "s82kma9e": 10
+      },
+      "log_files": {
+        "khm-mn17": "log_khm-mn17-vs-s82kma9e_g03.json",
+        "s82kma9e": "log_khm-mn17-vs-s82kma9e_g03.json"
+      },
+      "audit": {
+        "log_verified": true,
+        "tampered": false
+      },
+      "github_commit": {
+        "khm-mn17": "f7057d68453c23f3d6999cefce74e348f58fe120"
+      }
+    },
+    {
+      "sub_game_number": 4,
+      "roles": {
+        "khm-mn17": "thief",
+        "s82kma9e": "police"
+      },
+      "result": "survival",
+      "winner_group": "khm-mn17",
+      "tie": false,
+      "steps": 35,
+      "tokens": {
+        "khm-mn17": 41329,
+        "s82kma9e": 0
+      },
+      "score": {
+        "khm-mn17": 10,
+        "s82kma9e": 5
+      },
+      "log_files": {
+        "khm-mn17": "log_khm-mn17-vs-s82kma9e_g04.json",
+        "s82kma9e": "log_khm-mn17-vs-s82kma9e_g04.json"
+      },
+      "audit": {
+        "log_verified": true,
+        "tampered": false
+      },
+      "github_commit": {
+        "khm-mn17": "f7057d68453c23f3d6999cefce74e348f58fe120"
+      }
+    },
+    {
+      "sub_game_number": 5,
+      "roles": {
+        "khm-mn17": "police",
+        "s82kma9e": "thief"
+      },
+      "result": "survival",
+      "winner_group": "s82kma9e",
+      "tie": false,
+      "steps": 34,
+      "tokens": {
+        "khm-mn17": 42131,
+        "s82kma9e": 0
+      },
+      "score": {
+        "khm-mn17": 5,
+        "s82kma9e": 10
+      },
+      "log_files": {
+        "khm-mn17": "log_khm-mn17-vs-s82kma9e_g05.json",
+        "s82kma9e": "log_khm-mn17-vs-s82kma9e_g05.json"
+      },
+      "audit": {
+        "log_verified": true,
+        "tampered": false
+      },
+      "github_commit": {
+        "khm-mn17": "f7057d68453c23f3d6999cefce74e348f58fe120"
+      }
+    },
+    {
+      "sub_game_number": 6,
+      "roles": {
+        "khm-mn17": "thief",
+        "s82kma9e": "police"
+      },
+      "result": "survival",
+      "winner_group": "khm-mn17",
+      "tie": false,
+      "steps": 35,
+      "tokens": {
+        "khm-mn17": 41142,
+        "s82kma9e": 0
+      },
+      "score": {
+        "khm-mn17": 10,
+        "s82kma9e": 5
+      },
+      "log_files": {
+        "khm-mn17": "log_khm-mn17-vs-s82kma9e_g06.json",
+        "s82kma9e": "log_khm-mn17-vs-s82kma9e_g06.json"
+      },
+      "audit": {
+        "log_verified": true,
+        "tampered": false
+      },
+      "github_commit": {
+        "khm-mn17": "f7057d68453c23f3d6999cefce74e348f58fe120"
+      }
+    }
+  ],
+  "final_result": {
+    "total_score": {
+      "khm-mn17": 60,
+      "s82kma9e": 40
+    },
+    "sub_games_won": {
+      "khm-mn17": 4,
+      "s82kma9e": 2
+    },
+    "ties": 0,
+    "winner_group": "khm-mn17",
+    "series_tie": false,
+    "tie_score_each": null,
+    "tokens_total_series": {
+      "khm-mn17": 227043,
+      "s82kma9e": 0
+    }
+  },
+  "mutual_agreement": {
+    "sha256": "3762a0df4f04c0540e46db2fac91b696f1e473473067c92a51b69bc0dc029b5a",
+    "confirmed": false
+  },
+  "חתימת_קונסנזוס_משותפת": "3762a0df4f04c0540e46db2fac91b696f1e473473067c92a51b69bc0dc029b5a"
+}

@@ -7,7 +7,7 @@
     "outputs": {
       "police": {
         "clean_worktree": true,
-        "commit_count": 590,
+        "commit_count": 596,
         "cross_link": {
           "banner_lines": 23,
           "banner_present": true,
@@ -24,12 +24,12 @@
           "urls_match_league_config": true
         },
         "exists": true,
-        "head": "a1a991b",
+        "head": "406b9e4",
         "publication": {
           "all_remotes_are_https": true,
           "branch_pushed": true,
-          "local_main": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
-          "origin_main": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
+          "local_main": "406b9e458b0176b1f9a76985698774a0e13e1047",
+          "origin_main": "406b9e458b0176b1f9a76985698774a0e13e1047",
           "remote_count": 1,
           "remote_urls": [
             "https://github.com/khaledmanaa11/pursuit-police.git"
@@ -41,7 +41,7 @@
         "root": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-police",
         "rule50": {
           "PLAN": 104,
-          "PRD": 17,
+          "PRD": 18,
           "README": 1,
           "TODO": 11,
           "config": 30
@@ -55,14 +55,14 @@
           "name": "v1.00",
           "points_at_head": true,
           "pushed": false,
-          "target_commit": "a1a991bbff24131e6600cfb1cd4513fbafc44095",
-          "tree_file_count": 1259
+          "target_commit": "406b9e458b0176b1f9a76985698774a0e13e1047",
+          "tree_file_count": 1287
         },
-        "tracked_file_count": 1259
+        "tracked_file_count": 1287
       },
       "thief": {
         "clean_worktree": true,
-        "commit_count": 590,
+        "commit_count": 596,
         "cross_link": {
           "banner_lines": 23,
           "banner_present": true,
@@ -79,12 +79,12 @@
           "urls_match_league_config": true
         },
         "exists": true,
-        "head": "8fcdf40",
+        "head": "e8481e2",
         "publication": {
           "all_remotes_are_https": true,
           "branch_pushed": true,
-          "local_main": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
-          "origin_main": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
+          "local_main": "e8481e2b9a42196c7d917e4695f5c9250b559cfe",
+          "origin_main": "e8481e2b9a42196c7d917e4695f5c9250b559cfe",
           "remote_count": 1,
           "remote_urls": [
             "https://github.com/khaledmanaa11/pursuit-thief.git"
@@ -96,7 +96,7 @@
         "root": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-thief",
         "rule50": {
           "PLAN": 104,
-          "PRD": 17,
+          "PRD": 18,
           "README": 1,
           "TODO": 11,
           "config": 30
@@ -110,10 +110,10 @@
           "name": "v1.00",
           "points_at_head": true,
           "pushed": false,
-          "target_commit": "8fcdf40727442dfd3843e4e0b7f4b1963eb2c2b4",
-          "tree_file_count": 1259
+          "target_commit": "e8481e2b9a42196c7d917e4695f5c9250b559cfe",
+          "tree_file_count": 1287
         },
-        "tracked_file_count": 1259
+        "tracked_file_count": 1287
       }
     },
     "published": {
@@ -138,13 +138,13 @@
         "academic_sections_expected": 6,
         "missing_academic_942_headings": [],
         "missing_segal_21_headings": [],
-        "readme_bytes": 36658
+        "readme_bytes": 37335
       },
       "thief": {
         "academic_sections_expected": 6,
         "missing_academic_942_headings": [],
         "missing_segal_21_headings": [],
-        "readme_bytes": 36657
+        "readme_bytes": 37334
       }
     },
     "readme_sections_verdict": "PASS",
@@ -244,7 +244,7 @@
     "unchanged_by_this_measurement": true
   },
   "gate": "GATE-8 (submission gate, .planning/ROADMAP.md Phase 8)",
-  "generated_at": "2026-08-23T03:43:07.587174+00:00",
+  "generated_at": "2026-08-24T09:59:57.599436+00:00",
   "no_remote_command_was_issued": {
     "clean": true,
     "network_verb_hits_in_this_package": {}

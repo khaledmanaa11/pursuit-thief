@@ -1,0 +1,1448 @@
+{
+  "_schema": "Per-sub-game log: every step of both sides sealed commit-reveal, disclosed after the game. `step`, `sub_game` and `role` sit inside the signed payload. Static team metadata is not repeated here - it lives in the declaration; join by game_uid. Nonces are secrets.token_hex(16): a guessable one would let an opponent open a commit before we reveal it, and the commitment would hide nothing.",
+  "schema_version": "1.1",
+  "game_id": "khm-mn17-vs-salareen",
+  "game_uid": "f5e8118d-dbd5-7520-075f-8839b7bf1e11",
+  "links": {
+    "declaration": "declaration_khm-mn17-vs-salareen.json",
+    "config": "config_khm-mn17-vs-salareen_g<NN>.json",
+    "log": "log_khm-mn17-vs-salareen_g<NN>.json",
+    "result": "result_khm-mn17-vs-salareen.json"
+  },
+  "sub_game_number": 6,
+  "summary": {
+    "sub_game_number": 6,
+    "group_id": "khm-mn17",
+    "role": "thief",
+    "result": "survival",
+    "steps": 35,
+    "audit": {
+      "passed": true,
+      "verified_steps": 35,
+      "failed_steps": [],
+      "skipped": false
+    }
+  },
+  "records": [
+    {
+      "payload": {
+        "step": 0,
+        "type": "system_spec",
+        "sub_game_number": 6,
+        "group_name": "khm-mn17",
+        "model": "claude-haiku-4-5",
+        "code_version": "1.00",
+        "num_games_declared": 4,
+        "spec": {
+          "os": "Windows-10-10.0.26200-SP0",
+          "cpu_type": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+          "cpu_cores": 12,
+          "ram_gb": 15.7,
+          "gpu_type": "none",
+          "vram_gb": 0.0
+        }
+      },
+      "nonce": "019a85118f3f1e21c0dca8fe2a7a66d8",
+      "commit": "c2edb952d637f279dcc751d07c85f2f4434cc387d6f4d8732cec08c9c6d1f876"
+    },
+    {
+      "payload": {
+        "step": 1,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "04d80608e3c6b82a813963b890246d4f",
+      "commit": "6edfec61e261ba932c399538aba66982e550cf72b7fad2a4acdcc06531c7b30b"
+    },
+    {
+      "payload": {
+        "step": 2,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "I am currently positioned near the north part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "43ef92a40ee5aabc8d9e333b5865e5ed",
+      "commit": "1b226603d34a1ce49b6ebba3a517ac33b54710973963fa4ad933cec5f1b45f83"
+    },
+    {
+      "payload": {
+        "step": 3,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "4cf2afde9fba53353eeba612de6a2585",
+      "commit": "437377f43e7cf51c901063946ce061d9227ccb8dda2e16997ec17fd80e193eaf"
+    },
+    {
+      "payload": {
+        "step": 4,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 2];barriers=[]",
+        "position": [
+          3,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "77363d3bb454b0c5c2bb222bdfb3fc7a",
+      "commit": "b56f8cb758e1d2af6600b062ff5ca8a8f6990562e2bb0063617ed3ebaf1d6a4f"
+    },
+    {
+      "payload": {
+        "step": 5,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned near the center of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "220aba230a9f9e511fe6429ab773f500",
+      "commit": "9f9fb11de46ab2a2ee57e9e9bfb3f42dfc8491cc5fc781639977941d34b7fcba"
+    },
+    {
+      "payload": {
+        "step": 6,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northern edge of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "ddbb888b59ded0346d2eabaf860cf686",
+      "commit": "be2baefd578bcf85603bb0cfdde6c876a7ca09f565788c322c76344a291c67dd"
+    },
+    {
+      "payload": {
+        "step": 7,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "609eb81365e87a34dda3ee2ac0a4a7bc",
+      "commit": "3894ed9941b23472c648bfdb8d348fc000ce003a2df11438d51158af929ab51c"
+    },
+    {
+      "payload": {
+        "step": 8,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 4];barriers=[]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "8e034633e2913eb7943c57298e0cae0d",
+      "commit": "552839fc7ebb28c1903446ff62cc442f36ce157d4ee5035f8b8a0984894ff4b0"
+    },
+    {
+      "payload": {
+        "step": 9,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 4];barriers=[]",
+        "position": [
+          2,
+          4
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "182637dbb2ded5572a781c307cc07363",
+      "commit": "e9d5204615d6b099b37d415da339ac31826231557a2ccb2103cac52e7212651c"
+    },
+    {
+      "payload": {
+        "step": 10,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "05907897bdd9b281fde0c07fb68d2ac9",
+      "commit": "51a24500a85e0d76c4c1987b063103f6477170e1e58ca34b1d1723f0643e31b1"
+    },
+    {
+      "payload": {
+        "step": 11,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "6ff3ebc0491b418178de3705edeb1a1f",
+      "commit": "7429f05fb814aebc6b2d901b43a9cd92a14e083a6bd09b6f117d81cc86ef41c5"
+    },
+    {
+      "payload": {
+        "step": 12,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[4, 3];barriers=[]",
+        "position": [
+          4,
+          3
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "036d38b5bcc599a2c66ebbb90492b5de",
+      "commit": "c1fb140a14144865c32dfab7752b7115448618048fa2515207cb20278995d43c"
+    },
+    {
+      "payload": {
+        "step": 13,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[4, 2];barriers=[]",
+        "position": [
+          4,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "c1bb1b5d3a943a01c312a4155d730fa9",
+      "commit": "e1d32449967598d1c9faceebdaacbdc68b960c994d635a00504f36ce738179e9"
+    },
+    {
+      "payload": {
+        "step": 14,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 2];barriers=[]",
+        "position": [
+          3,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "0c2c969586d2c5d1a1ecfb4d4ba07077",
+      "commit": "7ff1cd596e51980b0a1453643fabc2b34e777e5a7506146ba696c4c09b326ca5"
+    },
+    {
+      "payload": {
+        "step": 15,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "98b89deaa2b19c10c6e2ff419e818aad",
+      "commit": "353b28ac2294e94c0f9762cc715160b66002260a01ae24fffb20e694160f84a5"
+    },
+    {
+      "payload": {
+        "step": 16,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 4];barriers=[]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently near the center part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "9f81c9f2e7fcefdac3d9dd61946fca96",
+      "commit": "18381df9b969621acb440181538eb1907f18b1f691a12c00c244997d5b4dce37"
+    },
+    {
+      "payload": {
+        "step": 17,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[4, 4];barriers=[]",
+        "position": [
+          4,
+          4
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "62d2c2b28ebd8cddcee9bd71525e0380",
+      "commit": "b33c270beb890f19bc39603ceca50746b155a167f0b8181af75693e0d50f713a"
+    },
+    {
+      "payload": {
+        "step": 18,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 4];barriers=[]",
+        "position": [
+          3,
+          4
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "0f7732123eb3a053258e2b14c435fee6",
+      "commit": "fb5a585885ffa2e2d617812003e097c384a345374e65248c5ca1ea99419fb953"
+    },
+    {
+      "payload": {
+        "step": 19,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[4, 4];barriers=[]",
+        "position": [
+          4,
+          4
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "db820edf55b9450406ee413b7b8e9d64",
+      "commit": "634ecfd3d5c89f039c10dfbf3c40a7f83ba594e7f8a387d2e3af0321064e095c"
+    },
+    {
+      "payload": {
+        "step": 20,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[4, 3];barriers=[]",
+        "position": [
+          4,
+          3
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "f3d6357ac2816c0bbf99aa5b28974d6e",
+      "commit": "9fb8b170d141dfed3efea7f3dc6172af2ee8c08c9c4fa3cfdf6bcc904ac4714c"
+    },
+    {
+      "payload": {
+        "step": 21,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "ae95114fc34ac6a38edcc2bc10cabe2f",
+      "commit": "306e740c3bb097207bd93bd247774a100641897f7daa9b429fd1343d0a67b010"
+    },
+    {
+      "payload": {
+        "step": 22,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "8845cb3bf818f10a147017b5aadb35d6",
+      "commit": "13eec79a41295146b3b813ad48fdf618dab85048b5c249e321cba0d6578367c4"
+    },
+    {
+      "payload": {
+        "step": 23,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "241b447266989c68767f91ba7443690f",
+      "commit": "77ac18f33a967d804ffa86c8fe2a651c4d9daa28d6d1c9e2096edad71a96a6c8"
+    },
+    {
+      "payload": {
+        "step": 24,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 2];barriers=[]",
+        "position": [
+          3,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am currently positioned near the western edge of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "867064a072c251651d1deb775269c949",
+      "commit": "eae2fac56156eb8f6513ff83901169764df5cbc6ed36da67626464fb9c818d16"
+    },
+    {
+      "payload": {
+        "step": 25,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 3];barriers=[]",
+        "position": [
+          3,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "3850f96f30f6a97d82ff5780b4c75495",
+      "commit": "f69a693e3cdced701e8c57a4a047021c5c4e7ffdf7f5886c02576f351ae96ad5"
+    },
+    {
+      "payload": {
+        "step": 26,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "977f67b069294b8edea159420c8f5548",
+      "commit": "2116f7b89cff5c7a90c3363e24725aa87c2a830d3b1f1c014908bd89a85b9928"
+    },
+    {
+      "payload": {
+        "step": 27,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "cc379cb40edcf233274ecd065f500925",
+      "commit": "37e49f9cca79a0cb59fa9a2e4a0790c1f4f47df83c92b76abdacc796533ef005"
+    },
+    {
+      "payload": {
+        "step": 28,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 2];barriers=[]",
+        "position": [
+          3,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am currently near the west part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "4b69792e0d465bcfe7f39b4fb686b0d7",
+      "commit": "eadd6e728f2a171d05fff0e88b5dda4a893baa9090d2439721cf528f56a2e131"
+    },
+    {
+      "payload": {
+        "step": 29,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[4, 2];barriers=[]",
+        "position": [
+          4,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned in the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "55ed668dad1246970f94b49a1685e8ab",
+      "commit": "794e987e85c478ec431c0215a614d605d47b0e6696f05ea96c2f3994e3ccee2b"
+    },
+    {
+      "payload": {
+        "step": 30,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 2];barriers=[]",
+        "position": [
+          3,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "b365a5db8294b00ded026c4e50aa6f3a",
+      "commit": "1d1988e18e321a1ad42d372d61835463d5721a1b3f5cd18e24681afc85203139"
+    },
+    {
+      "payload": {
+        "step": 31,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "73a78fea14fa4023ade1e492b8775122",
+      "commit": "f955755b2e4237ab3e16286d19aa9ba586e19aec3014655fa5131790351ef860"
+    },
+    {
+      "payload": {
+        "step": 32,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "593188bfc955ec3af98bf11fb71600b7",
+      "commit": "a928586c40492dcbfeb5ae065158bf4e17ed582e9fcb3d62fb4416dfbdafa420"
+    },
+    {
+      "payload": {
+        "step": 33,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 3];barriers=[]",
+        "position": [
+          1,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "2bec3accc7cb9505ed4d9428d9d2e829",
+      "commit": "3148c27eea6576a261329324feb3735bee9b3afb04b54e4055ed10b9e323f5ee"
+    },
+    {
+      "payload": {
+        "step": 34,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 4];barriers=[]",
+        "position": [
+          1,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northern edge of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "fbb9d69e4c34f9de8015dc17427f3b23",
+      "commit": "ac237d05fc3b98423c9b32656824503428c5c9b09b30300caff2d6d32388951f"
+    },
+    {
+      "payload": {
+        "step": 35,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 4];barriers=[]",
+        "position": [
+          2,
+          4
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "d07d48e2c02596b92313f55c83c71e6c",
+      "commit": "2a60ee21c9fea0b3f885e74cbb1354077d803da80f25af031022fb6bc75a10ae"
+    }
+  ],
+  "opponent_records": [
+    {
+      "payload": {
+        "capture_claim": null,
+        "claim_response": null,
+        "hint": "",
+        "intent": "initial",
+        "move": "STAY",
+        "position": [
+          0,
+          0
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 0,
+        "sub_game": 6
+      },
+      "nonce": "44419806d370064c906fba88683cc885",
+      "commit": "0fd77ca0c1ecd17afa93c55b721bd0bd62d4f770b4b270c5c615b5c6b27d05e7"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          1,
+          0
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          1,
+          0
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 1,
+        "sub_game": 6
+      },
+      "nonce": "ec8677ca16e7015dd36cfb6a186c0763",
+      "commit": "b687e0ae13d8f076eabb50296217dfeeec15755e7c903311e188f90fa393b1f0"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          1,
+          1
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          1,
+          1
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 2,
+        "sub_game": 6
+      },
+      "nonce": "2e5fb4503faff9e33fbd6386d81646d3",
+      "commit": "c901bee4766eae42575b55fa3f91cd7e25595188c8d59e1d2d038cd9b78ee0cd"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          1
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          2,
+          1
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 3,
+        "sub_game": 6
+      },
+      "nonce": "76adbf2f10a74c7b53bf441281f39975",
+      "commit": "8702f92c51d256a4e538693b9732e8bd33dcc0a119e26ad6a4a604385a6a240d"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          1
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          3,
+          1
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 4,
+        "sub_game": 6
+      },
+      "nonce": "85a7638bab3316b1a3607dc4a51a5b39",
+      "commit": "73a4495f0cea31acff13d23211d6691f426c602ff0da0041fe1b3f0ae35bec5e"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          3,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 5,
+        "sub_game": 6
+      },
+      "nonce": "83c770c611d8df9b057d25206a636371",
+      "commit": "bd91ef08f4df3d4b49c9ab58223365c773a0b47d48de9801cc445673ebead5a8"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          2,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 6,
+        "sub_game": 6
+      },
+      "nonce": "7446421657df2e17e2e8e2c2d86d83c3",
+      "commit": "fdbcc5e48c29919a3f6be376da33c92c82a0e0d7ab8f732a01e5d58db1340c8b"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          2,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 7,
+        "sub_game": 6
+      },
+      "nonce": "89815b5fa2c439604b4e08cd13886cd4",
+      "commit": "f5c30fc2831310371999f54b2ed2664efa8ddc328f9bb1fc78a6f3e03e1c4830"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          3,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 8,
+        "sub_game": 6
+      },
+      "nonce": "5582ab17367f1bdd967201ba402abc23",
+      "commit": "368ecfa157b8a8f56a1dd2a3474b39de4112a4306f76f508916f4c44c69349d5"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          3,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 9,
+        "sub_game": 6
+      },
+      "nonce": "af5d5832c515cfc6418aa9875d0c9f58",
+      "commit": "aaff087b8c384f0c4653c4d68758c7e4d6c88d813614d51f80056897248a19c9"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          2,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 10,
+        "sub_game": 6
+      },
+      "nonce": "d8263af732bfeea195a9fa974b73d427",
+      "commit": "fe1f1a83ae0cd579308317ff0073f2abc2342ff6b0738e1f100fb048e51891bc"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          3,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 11,
+        "sub_game": 6
+      },
+      "nonce": "97e81742e7ca2f02346ad425d472fa2c",
+      "commit": "6b3407b32b0de10b1fabc79d46666b4f880dab378475a08b717d429a46aa9cd0"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          4,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 12,
+        "sub_game": 6
+      },
+      "nonce": "9f135e288fe8b685593a5c33ad1aa3f4",
+      "commit": "349ee54e64b134e078c99afb9d0bc1eaecfce5b3756d3521e640e22a7326dbec"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:W",
+        "position": [
+          4,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 13,
+        "sub_game": 6
+      },
+      "nonce": "231fa6ac545f9799ef84d07914721ffe",
+      "commit": "e3351ea969b9897372493fb5622504b8e32a21a8ffea2efb5697ac6a4596acfb"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:W",
+        "position": [
+          4,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 14,
+        "sub_game": 6
+      },
+      "nonce": "a7e9746168439e5492fa0e986ec6b212",
+      "commit": "76e2997a6dce445d8133cffb0ba4c9dfcd7d96ddca15c2c6e44ecae746d062fc"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          3,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 15,
+        "sub_game": 6
+      },
+      "nonce": "d9e26faea70c2c5577d06f2bda999a4a",
+      "commit": "6705a81aec05f7f64965302a706d4f987e87927bbfc7cf400ef589755caf0eea"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          3,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 16,
+        "sub_game": 6
+      },
+      "nonce": "a6117176e8d62b3c27f3f66e343367ef",
+      "commit": "536ab507d47c2b696df9fdd480de85fdb90c9308d5b07effdef59e121d85bdf7"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          4,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 17,
+        "sub_game": 6
+      },
+      "nonce": "c16c0104ab908b93db3cf62c789b6f83",
+      "commit": "ee4d33909e8b7ac23fcf5a40f073b88ae0068587cb24c66c80f93d6b463917bb"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          3,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 18,
+        "sub_game": 6
+      },
+      "nonce": "ac68e524c894f0b4f8ffe5aa48ccbba6",
+      "commit": "c8b6b6a4cbdd504953a49068ebabaa2e031367f3088d98e4cdb2a3fcbb5a9e3c"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          3,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 19,
+        "sub_game": 6
+      },
+      "nonce": "b140e26e29cad98fb90de4f1bd25cb39",
+      "commit": "b675f6cc155d2bd596a12d163af8701fa128c70fb09cf8cdb4ad63e173cb1011"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          4,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 20,
+        "sub_game": 6
+      },
+      "nonce": "0c7a13da0086c501bdf8687e4f7d438e",
+      "commit": "01475524f3d4f393cc9bd00418c75a397e4e0f25ca8566a1bfb77a82001ad245"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          3,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 21,
+        "sub_game": 6
+      },
+      "nonce": "82e7a61aeb2da832f11e94cfa77e1e7a",
+      "commit": "ff074edefb151150c4ae58bd0f28183ec5d8bf7d2371f1f7d961bbd311d6871b"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          4
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          2,
+          4
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 22,
+        "sub_game": 6
+      },
+      "nonce": "cfbb78a8a18f9ed8452feb7cc66c4afa",
+      "commit": "98c10ec8b47e447ff923c5e0bdcc2247a2582b376d204813f8b346dd02541987"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:W",
+        "position": [
+          2,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 23,
+        "sub_game": 6
+      },
+      "nonce": "127531d12d307e4e98978b002d0ef563",
+      "commit": "2cd45662934a4c1b2a2beabbd84116913d3c83a6c5bf241d2925a9a1f5992d50"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:W",
+        "position": [
+          2,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 24,
+        "sub_game": 6
+      },
+      "nonce": "13ccfdaafbebd48ee59c8a2d0b71f982",
+      "commit": "6149153767840770647232b3d3162a465d346b2005b5075c0b2dc6971f455778"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          3,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 25,
+        "sub_game": 6
+      },
+      "nonce": "15610e98d85700d8d23bb56e142610c0",
+      "commit": "2b12c607fb88ea0878abd51e937bce7cd484bcf43bff19274915731a60a3218e"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          3,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 26,
+        "sub_game": 6
+      },
+      "nonce": "390ca1965c51e5d6f81967f1a0bcf2dc",
+      "commit": "e32e220b63c1a2bba8fffe745b6416f6c26d1506e66b68cc82e29a89fc530886"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          2,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 27,
+        "sub_game": 6
+      },
+      "nonce": "e0ca338014f3e04e2fa2b717f4d43dba",
+      "commit": "cc20a68cef573804b06ff69207e025b28326a76361cb2766ca657eb3384dcff9"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          3,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 28,
+        "sub_game": 6
+      },
+      "nonce": "ce86dcbcd6ff76b37ea713e44ebcacc3",
+      "commit": "1c31b4534dc434fd445680fb62fc7cb61feff00383d99323e233bac11dd5cff2"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:S",
+        "position": [
+          4,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 29,
+        "sub_game": 6
+      },
+      "nonce": "6c890b0f1b50102dc782e363ca0fd902",
+      "commit": "846bbecc759931658f91a699f80578555c800dd800fd9ceac778c9d829d40b1b"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          4,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:W",
+        "position": [
+          4,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 30,
+        "sub_game": 6
+      },
+      "nonce": "8476df3ea8097f2f3ea9ab76e755a36c",
+      "commit": "e19a519e976b2665babd7f63c9446f9f0a8e52d864ccb888105bbf620253eddd"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          3,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          3,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 31,
+        "sub_game": 6
+      },
+      "nonce": "588689d2c06d6aaafb781b927b8218a5",
+      "commit": "82a6383303df27c294236012d8966de301ed65d8a277dc8dc69f0a7278653f23"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          2,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          2,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 32,
+        "sub_game": 6
+      },
+      "nonce": "7b9fc5e9b980637aba88359046ff5325",
+      "commit": "b17ff997e20700739f3fcc00529be6b8f289915be1e5fafceceae9754771794b"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          1,
+          2
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:N",
+        "position": [
+          1,
+          2
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 33,
+        "sub_game": 6
+      },
+      "nonce": "00a3e63a336fabdd7d7ed102799d8091",
+      "commit": "7b2c048d34f6f3c4664d1207b0342df568b7d947886ae7f936eba69dbbd53384"
+    },
+    {
+      "payload": {
+        "capture_claim": [
+          1,
+          3
+        ],
+        "claim_response": null,
+        "hint": "",
+        "intent": "pursue scent belief",
+        "move": "MOVE:E",
+        "position": [
+          1,
+          3
+        ],
+        "role": "police",
+        "state": "ok",
+        "step": 34,
+        "sub_game": 6
+      },
+      "nonce": "fffab40a0bd922c8bbe62bd8c66dc8ca",
+      "commit": "ee4974c76ba64e34322b1f7353e39ddb2c7b9bb27dc4d7546dc07276a86cd7d3"
+    }
+  ]
+}
