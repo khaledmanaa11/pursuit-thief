@@ -11,12 +11,12 @@
     "repo_urls": {
       "own_cop": "https://github.com/khaledmanaa11/pursuit-police",
       "own_thief": "https://github.com/khaledmanaa11/pursuit-thief",
-      "opponent_cop": "https://github.com/Mhmdabad/police_agent",
-      "opponent_thief": "https://github.com/Mhmdabad/theif_agent"
+      "opponent_cop": "https://github.com/mohamadhassarma/uoh-mh01-police",
+      "opponent_thief": "https://github.com/mohamadhassarma/uoh-mh01-thief"
     },
     "mcp_server_addresses": {
       "own": "https://perdurable-mireille-nonzoologically.ngrok-free.dev/mcp",
-      "opponent": "https://material-distinct-westminster-stands.trycloudflare.com/mcp"
+      "opponent": "https://democrat-arab-expansion-than.trycloudflare.com/mcp"
     },
     "token_ceiling": 200000
   }

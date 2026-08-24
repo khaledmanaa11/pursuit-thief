@@ -1,0 +1,1518 @@
+{
+  "_schema": "Per-sub-game log: every step of both sides sealed commit-reveal, disclosed after the game. `step`, `sub_game` and `role` sit inside the signed payload. Static team metadata is not repeated here - it lives in the declaration; join by game_uid. Nonces are secrets.token_hex(16): a guessable one would let an opponent open a commit before we reveal it, and the commitment would hide nothing.",
+  "schema_version": "1.1",
+  "game_id": "khm-mn17-vs-uoh-mh01",
+  "game_uid": "7822a5c6-70ef-70c0-b417-84a0e9635750",
+  "links": {
+    "declaration": "declaration_khm-mn17-vs-uoh-mh01.json",
+    "config": "config_khm-mn17-vs-uoh-mh01_g<NN>.json",
+    "log": "log_khm-mn17-vs-uoh-mh01_g<NN>.json",
+    "result": "result_khm-mn17-vs-uoh-mh01.json"
+  },
+  "sub_game_number": 6,
+  "summary": {
+    "sub_game_number": 6,
+    "group_id": "khm-mn17",
+    "role": "thief",
+    "result": "survival",
+    "steps": 35,
+    "audit": {
+      "passed": true,
+      "verified_steps": 35,
+      "failed_steps": [],
+      "skipped": false
+    }
+  },
+  "records": [
+    {
+      "payload": {
+        "step": 0,
+        "type": "system_spec",
+        "sub_game_number": 6,
+        "group_name": "khm-mn17",
+        "model": "claude-haiku-4-5",
+        "code_version": "1.00",
+        "num_games_declared": 1,
+        "github_commit": "ef14b3dfd521febf69cb8e09cd84309a9cbf9c5d",
+        "spec": {
+          "os": "Windows-10-10.0.26200-SP0",
+          "cpu_type": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+          "cpu_cores": 12,
+          "ram_gb": 15.7,
+          "gpu_type": "none",
+          "vram_gb": 0.0
+        }
+      },
+      "nonce": "3d0fe3a7eefe80ddbea46a9b570d1305",
+      "commit": "ab92ffe46d0d0829693893f66393bb4275f76d1a2779ae2a925f1be2094954e7"
+    },
+    {
+      "payload": {
+        "step": 1,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[3, 2];barriers=[]",
+        "position": [
+          3,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "d1ce6e9439d55e95ad755e57760c79eb",
+      "commit": "9bdd5ea3390fc34ee4bc3a6ea69b457938543797fa17864e86757fe131bfc8ae"
+    },
+    {
+      "payload": {
+        "step": 2,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[[0, 1]]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "truth",
+        "hint": "I am currently near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "18e5fc2d9ff07900af6364a687390e76",
+      "commit": "edcfa2c37f5b1cdc8787d5a9cb0f17b1831d3aa9ba2a1743d7d37a66ac37821e"
+    },
+    {
+      "payload": {
+        "step": 3,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[[0, 1], [1, 0]]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently near the north part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "94ee554a50f83226d9a8b7cff9fdc413",
+      "commit": "f36ba6a588f9c24fe96c5954e993358adb01dd85b25f20d12d5cce0a995c98a2"
+    },
+    {
+      "payload": {
+        "step": 4,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 3];barriers=[[0, 1], [1, 0]]",
+        "position": [
+          2,
+          3
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northern part of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "f3b18c3951547babe3fb3bc870e2b317",
+      "commit": "65bcfd1b0db1b445448ab149b05785b715fe67654d37c73d4e6dadcad93338c4"
+    },
+    {
+      "payload": {
+        "step": 5,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned in the northeast area of the grid.",
+        "verdict": "moved"
+      },
+      "nonce": "c7234ac0b668c118bc24b2d326ab3637",
+      "commit": "00193cbef0d1c0155869ca00face516712037ab8b3085b44a6c2edf82c6530b9"
+    },
+    {
+      "payload": {
+        "step": 6,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "827b07184bf8a31d73807f90c9d4ca89",
+      "commit": "67b5edd4a9e3ea1a32a9f8a299c5f5f877066e4e2c9bd4de01872ff35aeccae1"
+    },
+    {
+      "payload": {
+        "step": 7,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "fbcd1d3bb01e35a8ad5d41426649a40a",
+      "commit": "62c4969e7f8ae3b4c0100e08161ea76a2ca4712c0bec62ae189b7dd396366381"
+    },
+    {
+      "payload": {
+        "step": 8,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 1];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          1
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "83d80e69e4dc99c5f34705798556701a",
+      "commit": "10d8b79ce6b0eadce4b2236b3b14778d8097e4e99c9c11aaf7a44a9084ca4468"
+    },
+    {
+      "payload": {
+        "step": 9,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 1];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          2,
+          1
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "26d558e79c4cde5cac53c23e0235d7c0",
+      "commit": "e09a5ac700d7efdda512a6649d0836f9cead20bd3e45e0d0d0d0c63c59616d54"
+    },
+    {
+      "payload": {
+        "step": 10,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[2, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          2,
+          2
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "d7f812a85365eb6577c4cdc7b13ae917",
+      "commit": "70d071ce14f5a2c9dee0fcc7907cc7f34c614ec650700ab796c5c8dc5f8fc745"
+    },
+    {
+      "payload": {
+        "step": 11,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "e0aa8b1cf16373b1650cf0e807587aed",
+      "commit": "f537d53cae3a0abaf7925f6670483fc86cdc73d5f1a1deb70a9693f88afec975"
+    },
+    {
+      "payload": {
+        "step": 12,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "ab9210bdd83f48bc94f9ebffa5971d68",
+      "commit": "6f2a9df845604396c5204a0b00d435627f9694ad702145dae3584132487ca2bc"
+    },
+    {
+      "payload": {
+        "step": 13,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 3];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned in the northern section of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "df9f254b00725978e17f483dcfe6294c",
+      "commit": "055706c9589722394e8f4723eab4a8b9001749df4750c944b5b75b505e12d470"
+    },
+    {
+      "payload": {
+        "step": 14,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 3];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          3
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "4791682f0aa0ed82ca8309ba9e7af15c",
+      "commit": "1d0b5e8d68c01c7d6897b47f455235db2c0e06531cd4622bd8b7951bd9a56681"
+    },
+    {
+      "payload": {
+        "step": 15,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          2
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "7363dd3cccac98108a46abcc513c2e04",
+      "commit": "6b7d9a087caca818b5b39811067203a6bf06160884b9046afdd087982699e0bd"
+    },
+    {
+      "payload": {
+        "step": 16,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "587adc593f3fe9071f86e1373664b113",
+      "commit": "861af0edef173ca3907155239dc419ba085ea740dd8f6153396dcf4f5f24b33d"
+    },
+    {
+      "payload": {
+        "step": 17,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "4d9556be2f86d451d1c232c22865a89e",
+      "commit": "68971b537404c611d435d038c339ffc29b93c19dada0151e8d05112cd6636889"
+    },
+    {
+      "payload": {
+        "step": 18,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "a354562a0ba2a5beb88451ae3fa4a173",
+      "commit": "8953360bede312735af751b6596f94aa8bea9844572860e07c8ef0dafcedc878"
+    },
+    {
+      "payload": {
+        "step": 19,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "5e3e8573f184b47174598f58f985de8c",
+      "commit": "cb888222f89ef2d3eea819100a2ba7dafb8e0217a92529b16729eb0aa8809043"
+    },
+    {
+      "payload": {
+        "step": 20,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "260f70f58d3559a4b8a60ad69833baff",
+      "commit": "7d8fb9004d94e475bfde6a05019f32f5fa7e0f6719f70de5287087e5b1d4d378"
+    },
+    {
+      "payload": {
+        "step": 21,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          2
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "142d7df4db4fd39ed847e04e5ef7869a",
+      "commit": "04a1dc3f47c43e48d526e45faf570ee4e75d7cd46530084fbd2ad9216c5245bf"
+    },
+    {
+      "payload": {
+        "step": 22,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 2];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          2
+        ],
+        "move": "MOVE:S",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southwest part of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "12b54404db9f365f1193e1e24691b06f",
+      "commit": "2d3c3f434a4905ac1e4e01952d202e05419a5e754b1203b896e1c0d1cc8d103f"
+    },
+    {
+      "payload": {
+        "step": 23,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 3];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          3
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northern edge of the playing area.",
+        "verdict": "moved"
+      },
+      "nonce": "d94588364d658440bb0e5ad75b20e96b",
+      "commit": "d13c59e278258e9e9fec6a8509f14916d48c1432eca265209fa1e6667ba3e5b6"
+    },
+    {
+      "payload": {
+        "step": 24,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 3];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          3
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "1baf4a411f6f2a017d674aee8ef4c971",
+      "commit": "963240753ab0562e71fcdc1aa5570fced9e28683ed0c776feb19f2dd34e91b1d"
+    },
+    {
+      "payload": {
+        "step": 25,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 3];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          3
+        ],
+        "move": "STAY",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "e9c4f9f103b89d50d8cd6ca6d4dbeb54",
+      "commit": "c3342535a270fcacd859e1a5344f693fe6b53908c200def6fd80821f52214479"
+    },
+    {
+      "payload": {
+        "step": 26,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 4];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          4
+        ],
+        "move": "MOVE:E",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northeast part of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "d9ff21fb0264f6731c7696df01a51978",
+      "commit": "a90ae3373cc7f51decec96f65a35d6bf04bc1227512f68ae42b9955d8beeb9df"
+    },
+    {
+      "payload": {
+        "step": 27,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "9fd4425479552e6c92d9ebefafb8cba4",
+      "commit": "a5d1080194a0c27b8a7cd8b056e540a156961c01b2f0284f022fd78971ccf96e"
+    },
+    {
+      "payload": {
+        "step": 28,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 6];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          6
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "f2c0e85a70176a60600c226a56da5ce1",
+      "commit": "64765b5bda80d581a79803a9f11f28a9fde0cf4efea156da40c6268527f5fc26"
+    },
+    {
+      "payload": {
+        "step": 29,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 6];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          6
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "af5262d26f442fa8dc88d7f4701b6073",
+      "commit": "0a9106db6ee135c777176cc54f294b33f6938ce80a16bb8173f0ea4eef736a17"
+    },
+    {
+      "payload": {
+        "step": 30,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[1, 6];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          1,
+          6
+        ],
+        "move": "MOVE:S",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "11a2785f33575237b4e362f1b3290d2d",
+      "commit": "45f369cb06f999dc45e46d462beceb7e881ddf0372bfc80f981c700496ca9700"
+    },
+    {
+      "payload": {
+        "step": 31,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 6];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          6
+        ],
+        "move": "MOVE:N",
+        "intent": "lie",
+        "hint": "I am currently positioned near the northwest part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "24a75a5ccce7480773a0b7d18e255581",
+      "commit": "b8025e7dfe783f4b7c741f6a2a62b18b044f72dce1910f45924e832db12d4910"
+    },
+    {
+      "payload": {
+        "step": 32,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently located near the southwest part of this grid.",
+        "verdict": "moved"
+      },
+      "nonce": "0b4f6d157c1b504410c0c7dbdbc85fdb",
+      "commit": "b4a87a88602169951a7c9e688a6ab66991e412739f9588cf3d8639843d1b09b2"
+    },
+    {
+      "payload": {
+        "step": 33,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 6];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          6
+        ],
+        "move": "MOVE:E",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "3f7876c6546ca8037f5fb6ce5163fda0",
+      "commit": "76200ce4c52803eacdd061b1de5e00c2b782a336f96ce4d7d52fe57d16f502ad"
+    },
+    {
+      "payload": {
+        "step": 34,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "MOVE:W",
+        "intent": "lie",
+        "hint": "I am currently positioned near the southeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "0678163d1ce5fcdff7c675652028e150",
+      "commit": "50e1cd873f2f998b89172fe87204349cdad29ae012fcd843d507ab57b58eba40"
+    },
+    {
+      "payload": {
+        "step": 35,
+        "role": "thief",
+        "sub_game": 6,
+        "state": "grid=7x7;self=[0, 5];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "position": [
+          0,
+          5
+        ],
+        "move": "STAY",
+        "intent": "truth",
+        "hint": "I am currently positioned near the northeast part of the board.",
+        "verdict": "moved"
+      },
+      "nonce": "28c880980be007c2f84a5e2b4718b700",
+      "commit": "765594cca61e9fd123134c86ebc566d4841fc94347942d8ae62ec1272f653120"
+    }
+  ],
+  "opponent_records": [
+    {
+      "payload": {
+        "step": 0,
+        "type": "system_spec",
+        "spec": {
+          "os": "Windows 11",
+          "cpu_type": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+          "cpu_cores": 8,
+          "ram_gb": "unknown",
+          "gpu_type": "unknown",
+          "vram_gb": "unknown"
+        },
+        "code_version": "0.1.0",
+        "group_name": "Hassarma-Agents",
+        "sub_game_number": 6,
+        "github_commit": "789d907a7da6fbc52d60753de8ddeb16e8aa8ca3"
+      },
+      "nonce": "8c4419b4710b948610535ab95871435a",
+      "commit": "e747ce99ba5d1b3b0eb3844689e2bb405a6c546f646b6644265f69dfda317892"
+    },
+    {
+      "payload": {
+        "step": 1,
+        "role": "police",
+        "action_type": "barrier",
+        "detail": "(0,1)",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 1]]",
+        "smell_grid": {
+          "0,1": 0.62,
+          "1,2": 0.14,
+          "2,1": 0.14,
+          "0,0": 0.9,
+          "1,1": 0.42,
+          "2,0": 0.2,
+          "0,2": 0.2,
+          "2,2": 0.04,
+          "1,0": 0.62
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "db5d8e17af36a83b3cb0a86762b799fd",
+      "commit": "9d21556cc3a71af6221ca0a05fd97eddaeb2f0cac114a225aa45ff36752aeebe"
+    },
+    {
+      "payload": {
+        "step": 2,
+        "role": "police",
+        "action_type": "barrier",
+        "detail": "(1,0)",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.266,
+          "2,1": 0.266,
+          "0,0": 0.9,
+          "1,1": 0.798,
+          "2,0": 0.38,
+          "0,2": 0.38,
+          "2,2": 0.07600000000000001,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "232d17bd3f2c44532be51ea27c67fd83",
+      "commit": "6132fd7dc8cdcaa8419d497cb9d90fa0e58eb1ca3852d5efebf82b293c1489b8"
+    },
+    {
+      "payload": {
+        "step": 3,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.37940000000000007,
+          "2,1": 0.37940000000000007,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.542,
+          "0,2": 0.542,
+          "2,2": 0.10840000000000002,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "d7053cd74a489809166b2fa076b9013e",
+      "commit": "d3dadac74a7cfd1040c22be111e39f36a9aed5a9525c221c016a109d7ec26390"
+    },
+    {
+      "payload": {
+        "step": 4,
+        "role": "police",
+        "action_type": "barrier",
+        "detail": "(0,0)",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.4814600000000001,
+          "2,1": 0.4814600000000001,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.6878000000000001,
+          "0,2": 0.6878000000000001,
+          "2,2": 0.13756000000000002,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "fac7f04113b1b93f25e5878885e94dcf",
+      "commit": "763b566af66229301be6f5ed2707e25f13066ab8708cd5b1f5d488b1de6b0c19"
+    },
+    {
+      "payload": {
+        "step": 5,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.5733140000000001,
+          "2,1": 0.5733140000000001,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.8190200000000001,
+          "0,2": 0.8190200000000001,
+          "2,2": 0.163804,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "55fbe3bed03c6669280137890ab3f8af",
+      "commit": "e8647d8bdddf4f683deae84816a5a9ac4655e3e9a6ce7a8695fb988791cb20bd"
+    },
+    {
+      "payload": {
+        "step": 6,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.6559826000000001,
+          "2,1": 0.6559826000000001,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.18742360000000002,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "c6dd2da122e31e07b719aa8e50fa4d9b",
+      "commit": "0d39d639af4bb90f72f921e45436ac02e6eae66f2f69795bf218176b8b9f9bbd"
+    },
+    {
+      "payload": {
+        "step": 7,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.7303843400000001,
+          "2,1": 0.7303843400000001,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.20868124000000005,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "5ec01cd18b783e3ed2bb6e35cf62129e",
+      "commit": "6bb77eac2e9aa7a24d5b8563ec6b497deddfc1de8f336ad95d339dcd799ff75d"
+    },
+    {
+      "payload": {
+        "step": 8,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.7973459060000001,
+          "2,1": 0.7973459060000001,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.22781311600000007,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "1b1e63359398f32367fb515c615345cb",
+      "commit": "dc4410ff805243634408bae87f0184c5cef7936acc7d43a5fd975445a65ee20a"
+    },
+    {
+      "payload": {
+        "step": 9,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.8576113154000001,
+          "2,1": 0.8576113154000001,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.24503180440000008,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "0197ea74d1ec05ec37625b0ff1fc9db2",
+      "commit": "9c1c2a6d50533837d2d9aa366a08523a708dda25d39577267c6083b0ade46269"
+    },
+    {
+      "payload": {
+        "step": 10,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.2605286239600001,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "c4d97ef671ac269bf01ed0f03280b479",
+      "commit": "245c2285cc63dfdec9bf0b33024aafc6b8d3b04428c4df70c50ab82bfa583b62"
+    },
+    {
+      "payload": {
+        "step": 11,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.2744757615640001,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "79bcdebdacd7b97f810df141db103293",
+      "commit": "4da42159407dcba5c4622315425fa12924c688a9b7bc854c30fdc7e4cc1a6bfd"
+    },
+    {
+      "payload": {
+        "step": 12,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.2870281854076001,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "42ac91e0569668f29c0bb6a62307208c",
+      "commit": "26ac72c99184e7579e22c9b80684356b7f6bd678436e193332c9ecf64e90ea00"
+    },
+    {
+      "payload": {
+        "step": 13,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.2983253668668401,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "00dac534cc2882576de76fc647279ca8",
+      "commit": "5e645a965dafda2d70fd5dea0036e8d75635d2e66a8fc27516019bda019813b7"
+    },
+    {
+      "payload": {
+        "step": 14,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.30849283018015605,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "dda53cf0dc9a122e85bedce8c0bb511c",
+      "commit": "abf47f8b4324ef376dbfc6d0176aded0b02880eec9804402f306c0ac8365a2f7"
+    },
+    {
+      "payload": {
+        "step": 15,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.31764354716214044,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "faf99fe9e79ec88785333b57e6f56d64",
+      "commit": "3ecac1cacfc30eb2e436818ec5a2b63805df6d395dd0dd3fa40627e15f712f46"
+    },
+    {
+      "payload": {
+        "step": 16,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3258791924459264,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "6414f5dd1bcf8562cc28bbcccb309b88",
+      "commit": "b51cecb1fe7553a81aeb88b5b098a3bc3e27bc8d257373758f2bad74b7ab3f3e"
+    },
+    {
+      "payload": {
+        "step": 17,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3332912732013337,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "97525104dc16d7e0b273f798d23bb3c1",
+      "commit": "d5b6e1e38976603ce6c624ee2cc4c8f6e4dcfc1844eff0728c4ae8668b1818ca"
+    },
+    {
+      "payload": {
+        "step": 18,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.33996214588120033,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "a24d27f411f08d78c7a9af59c8a1d1cb",
+      "commit": "d8a051d9ea586c3fe77f388cf27742b65f3bc328b5623f3200fb3397c02df638"
+    },
+    {
+      "payload": {
+        "step": 19,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3459659312930803,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "1cf4ef0bd63ee463552d71add7d6acbe",
+      "commit": "1f570c37212b34a9f400f09c0213c9ede77dbb8486c4af52fb09f9e732bdefd1"
+    },
+    {
+      "payload": {
+        "step": 20,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.35136933816377225,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "240a630b4cf2a8f03e352db791e33145",
+      "commit": "d60ed840c68ccb674227550cbbe3cfb10336296a758cba7127ba3f7f12bdaf4a"
+    },
+    {
+      "payload": {
+        "step": 21,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.356232404347395,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "2d89120af3410c613779ffbca7f3eccb",
+      "commit": "2c5e217483299c892c8bb5b00d3450666909a94dc33781ef5465dd49d1da4237"
+    },
+    {
+      "payload": {
+        "step": 22,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3606091639126555,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "3abef5a31976d9e22b337aaf87c49bd7",
+      "commit": "0651ccc259fd66050bea8596853e97c5dd69ca7e986b5e0950f2b7fb16e2af98"
+    },
+    {
+      "payload": {
+        "step": 23,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.36454824752139,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "8573d3d44e98a027ec674ea65ef2287b",
+      "commit": "3af268306b6fe5fb849a3a38809e12d58f975f0961d8eaef321445982551d8fd"
+    },
+    {
+      "payload": {
+        "step": 24,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.36809342276925094,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "04fb78fef9108a29522eb406d466c43c",
+      "commit": "055a660f77fc73edb9496458458368771e84f196d2253ab42d4caefc7368d54a"
+    },
+    {
+      "payload": {
+        "step": 25,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.37128408049232586,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "017068d5a0f007f6d65e1d2d041b7f77",
+      "commit": "c7db1b85f1f8e4da1e0a789d41fab3e0520c6d78eb8e17546f8fde0d5b5d1498"
+    },
+    {
+      "payload": {
+        "step": 26,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3741556724430933,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "2be8be4d27be6abe838a36ded0d75256",
+      "commit": "771e25b7cbef5f74769aad3f515cfe114b3b5efee0fae007d93fb81244eefa4f"
+    },
+    {
+      "payload": {
+        "step": 27,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3767401051987839,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "6d30ce5adc9dd7ad3840931cbd05d293",
+      "commit": "730ecec802c6c8b0b64147f8acca708f00588e6b6f82d6faedad6a6be80b2018"
+    },
+    {
+      "payload": {
+        "step": 28,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3790660946789055,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "c78ee48e4e32fe245089ecc880b82951",
+      "commit": "184249a0e9ca79390d6a6a72da0b8fef5ff333d2d53788df27cb3f25cb292b9b"
+    },
+    {
+      "payload": {
+        "step": 29,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.38115948521101495,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "57c2273e12702c637b2456260834c392",
+      "commit": "9933708e2b3d39bbbfc0f310f0268f62066caf3baa92c5edc44810365ee43957"
+    },
+    {
+      "payload": {
+        "step": 30,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3830435366899134,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "5792f02d843f675ba248473adc4c8348",
+      "commit": "efcebba074a458557d949a48934969d3835fcf50f8328156a049ba5909df51cd"
+    },
+    {
+      "payload": {
+        "step": 31,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3847391830209221,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "338058e000b5dbb1ddb4ebdb0d5186be",
+      "commit": "4b84714bbca319d58abda2642ecc2c9c9531f8f96f2983411a73957d9b7889e8"
+    },
+    {
+      "payload": {
+        "step": 32,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3862652647188299,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "df486bbbdb5217ca50ad95b8c60140e2",
+      "commit": "0f0e37f8de4c30fea677f6cc26756b3485018242ddfffd4942f61a3350b2a34a"
+    },
+    {
+      "payload": {
+        "step": 33,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.3876387382469469,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "09080f4999417b670aa23a29a89c6e2b",
+      "commit": "cd35cf4916319f0c5d21010d6ae7ba7f5f176ad29322695337a5d75cb5259245"
+    },
+    {
+      "payload": {
+        "step": 34,
+        "role": "police",
+        "action_type": "move",
+        "detail": "STAY",
+        "state": "grid=7x7;self=[0, 0];barriers=[[0, 0], [0, 1], [1, 0]]",
+        "smell_grid": {
+          "0,1": 0.9,
+          "1,2": 0.9,
+          "2,1": 0.9,
+          "0,0": 0.9,
+          "1,1": 0.9,
+          "2,0": 0.9,
+          "0,2": 0.9,
+          "2,2": 0.38887486442225216,
+          "1,0": 0.9
+        },
+        "hint": "",
+        "hint_is_true": null
+      },
+      "nonce": "02283663dc5aca1f5405d19b966fdb25",
+      "commit": "4af39ffeebccfec00ec15a5485b60ca5c10346162cb7f91bcce52db2553d4923"
+    }
+  ]
+}

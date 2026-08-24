@@ -1,0 +1,31 @@
+{
+  "_schema": "Pre-game declaration: everything fixed across the series - identity, members, repos, MCP endpoints, both teams' hardware specs, LLM model and token cap (book ch.5 step-0; section 9.3.3). Per-group `signature` is sign-then-insert over the block's canonical form. No end time: a pre-game declaration cannot know one.",
+  "schema_version": "1.1",
+  "game_id": "khm-mn17-vs-uoh-mh01",
+  "game_uid": "7822a5c6-70ef-70c0-b417-84a0e9635750",
+  "links": {
+    "declaration": "declaration_khm-mn17-vs-uoh-mh01.json",
+    "config": "config_khm-mn17-vs-uoh-mh01_g<NN>.json",
+    "log": "log_khm-mn17-vs-uoh-mh01_g<NN>.json",
+    "result": "result_khm-mn17-vs-uoh-mh01.json"
+  },
+  "declaration_type": "pre_game_declaration",
+  "report_type": "declaration",
+  "num_sub_games": 6,
+  "groups": {
+    "group_1": {
+      "group_id": "khm-mn17",
+      "group_name": "khm-mn17",
+      "members": [
+        "Khaled Manaa"
+      ],
+      "code_version": "1.00",
+      "github_commit": "ef14b3dfd521febf69cb8e09cd84309a9cbf9c5d",
+      "signature": "sha256:552ad4066720484dc839f6676c263b6bbdba4576267b3c3eb0acb3996b5a552c"
+    },
+    "group_2": {
+      "group_id": "uoh-mh01",
+      "signature": "sha256:658bffd3f243c610751ab98ddfcb0845b64d7b58e31c2835f13c870b11faaf90"
+    }
+  }
+}
