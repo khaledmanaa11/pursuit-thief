@@ -87,25 +87,27 @@ def test_the_default_nonce_source_is_unpredictable_and_fresh_per_record() -> Non
     assert all(len(nonce) == 32 and int(nonce, 16) >= 0 for nonce in nonces)
 
 
-def test_step_zero_payload_seals_the_kits_eight_key_declaration() -> None:
+def test_step_zero_payload_seals_the_nine_key_declaration_with_the_commit() -> None:
+    """Rule 53: the commit the game ran on is sealed IN the step-0 declaration, not beside it."""
     payload = step_zero_payload(sub_game_number=1, group_name="khm-mn17", model="template",
-                                code_version="1.00", num_games_declared=6, spec=dict(KIT_SPEC))
+                                code_version="1.00", num_games_declared=6,
+                                github_commit="79ce3eec", spec=dict(KIT_SPEC))
     assert payload == {"step": 0, "type": STEP_ZERO_TYPE, "sub_game_number": 1,
                        "group_name": "khm-mn17", "model": "template", "code_version": "1.00",
-                       "num_games_declared": 6, "spec": KIT_SPEC}
+                       "num_games_declared": 6, "github_commit": "79ce3eec", "spec": KIT_SPEC}
 
 
 def test_step_zero_payload_narrows_a_wider_spec_to_the_six_kit_keys() -> None:
     spec = {**KIT_SPEC, "cpu_freq_mhz": 3693, "gpu_cores_or_cuda": "cuda"}
     payload = step_zero_payload(sub_game_number=2, group_name="g", model="m", code_version="1",
-                                num_games_declared=0, spec=spec)
+                                num_games_declared=0, github_commit="c0ffee", spec=spec)
     assert payload["spec"] == KIT_SPEC
 
 
 def test_step_zero_payload_never_defaults_the_games_declared_count() -> None:
     """Rule 38: an unconfigured count must stop the run, not be sealed as a zero."""
     fields = {"sub_game_number": 1, "group_name": "g", "model": "m", "code_version": "1",
-              "spec": dict(KIT_SPEC)}
+              "github_commit": "c0ffee", "spec": dict(KIT_SPEC)}
     with pytest.raises(TypeError, match="rule 38"):
         step_zero_payload(num_games_declared=None, **fields)  # type: ignore[arg-type]
     with pytest.raises(TypeError, match="rule 38"):
@@ -118,7 +120,7 @@ def test_step_zero_payload_refuses_a_spec_with_a_hole_in_it() -> None:
     spec = {key: value for key, value in KIT_SPEC.items() if key != "vram_gb"}
     with pytest.raises(KeyError, match="vram_gb"):
         step_zero_payload(sub_game_number=1, group_name="g", model="m", code_version="1",
-                          num_games_declared=0, spec=spec)
+                          num_games_declared=0, github_commit="c0ffee", spec=spec)
 
 
 def test_hardware_spec_is_re_exported_and_fills_the_declaration(monkeypatch) -> None:
@@ -127,5 +129,5 @@ def test_hardware_spec_is_re_exported_and_fills_the_declaration(monkeypatch) -> 
     spec = hardware_spec()
     assert set(spec) == set(KIT_SPEC)
     payload = step_zero_payload(sub_game_number=1, group_name="g", model="m", code_version="1",
-                                num_games_declared=6, spec=spec)
+                                num_games_declared=6, github_commit="c0ffee", spec=spec)
     assert payload["spec"] == spec

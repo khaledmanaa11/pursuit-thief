@@ -78,6 +78,7 @@ def build_peer(runner, n: int) -> SubGamePeer:
         transport=SeriesTransport(runner.client, runner.inboxes), clock=runner.clock,
         budgets=runner.budgets, group_name=runner.group_name, llm_model=runner.llm_model,
         code_version=runner.code_version, num_games_declared=runner.num_games_declared,
+        github_commit=runner.code_commit,
     )
 
 

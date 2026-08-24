@@ -149,7 +149,7 @@ def build_peer(role: Role, transport, clock, *, moves=(), barriers=None, n: int 
         cfg=CFG, game_params=GAME_PARAMS, role=role, sub_game_number=n,
         brain=FakeBrain(role, moves, barriers), hints=FakeHints(text), transport=transport,
         clock=clock, budgets=BUDGETS, group_name="khm-mn17", llm_model="template-fallback",
-        code_version="1.00", num_games_declared=games)
+        code_version="1.00", num_games_declared=games, github_commit="c0ffee")
 
 
 def peer_pair(monkeypatch, *, intent: Intent = Intent.TRUTH, moves=(), barriers=None,

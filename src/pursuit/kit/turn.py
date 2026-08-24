@@ -43,16 +43,17 @@ class SubGamePeer:
     def __init__(self, *, cfg, game_params, role: Role | str, sub_game_number: int, brain,
                  hints, transport: Transport, clock: Clock, budgets: Budgets,
                  group_name: str, llm_model: str, code_version: str,
-                 num_games_declared: int) -> None:
+                 num_games_declared: int, github_commit: str) -> None:
         """Wire one seat. `game_params` is the signed `GameParams` the deception planner
-        reads; the four declaration values are sealed once by :meth:`seal_step_zero` and
-        `num_games_declared` is rule-38 territory -- never defaulted, here or anywhere."""
+        reads; the five declaration values are sealed once by :meth:`seal_step_zero`.
+        `num_games_declared` is rule-38 territory and `github_commit` is rule-53's --
+        neither is ever defaulted, here or anywhere."""
         self.cfg, self.terms, self.params = cfg, cfg.terms, game_params
         self.role, self.n = Role(role), sub_game_number
         self.brain, self.hints, self.transport = brain, hints, transport
         self.clock, self.budgets = clock, budgets
         self.declaration = {"group_name": group_name, "model": llm_model,
-                            "code_version": code_version,
+                            "code_version": code_version, "github_commit": github_commit,
                             "num_games_declared": num_games_declared}
         self.engine = wire.build_engine(cfg, self.role)
         self.sealer = rec.Sealer()

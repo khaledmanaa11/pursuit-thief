@@ -81,12 +81,16 @@ class Sealer:
 
 
 def step_zero_payload(*, sub_game_number: int, group_name: str, model: str, code_version: str,
-                      num_games_declared: int, spec: dict) -> dict:
+                      num_games_declared: int, github_commit: str, spec: dict) -> dict:
     """The signed declaration sealed before the first move (kit ``seal_step_zero``; rules 24/53).
 
-    Eight keys, the reference's own narrow spelling; fact sheet C's wider "spelling B" is a
-    superset a conformant reader must also accept, so emitting the narrow one is safe and stays
-    one shape across every sub-game.
+    Nine keys: the reference's narrow eight plus ``github_commit``. Rule 53 (``docs/RULES.md``
+    line 102, book ch.5) says the commit the game ran on is recorded IN THE STEP-0 DECLARATION,
+    and book §5.5 lists it in the field set beside the LLM name, code version, team code and
+    games-played count. Writing it only to the sub-game summary -- which is what this function
+    did until an opponent's reader refused our report over it -- satisfies our own reporting and
+    not the rule, so it is sealed here, inside the committed preimage, where a peer reading
+    ``records[0].payload`` finds it.
 
     ``num_games_declared`` is rule-38 territory and is therefore REQUIRED and never defaulted:
     a ``None`` arriving from an unconfigured ``kit.json`` must stop the run with the human
@@ -114,6 +118,7 @@ def step_zero_payload(*, sub_game_number: int, group_name: str, model: str, code
         "model": str(model),
         "code_version": str(code_version),
         "num_games_declared": num_games_declared,
+        "github_commit": str(github_commit),
         "spec": checked_spec(spec),
     }
 
