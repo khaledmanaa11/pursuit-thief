@@ -27,6 +27,8 @@ LEAGUE_WORDS = ("win rate", "we won", "points scored", "league table", "our plac
 #: `Score: 87 / 100` in any of the shapes a filled field takes.
 _FILLED_SCORE = re.compile(r"Score:\s*\**\s*\d")
 _BLANK_SCORE = re.compile(r"Score:\s*_{3,}")
+#: The score the OWNER entered at 2026-08-24 (commit 511c725). Pinned, not inferred.
+OWNER_SCORE = "Score: 95 / 100"
 
 
 def _text() -> str:
@@ -37,12 +39,22 @@ def test_the_document_is_tracked_and_substantial() -> None:
     assert len(_text()) > 2000, "SELF-ASSESSMENT.md is missing, untracked or a stub"
 
 
-def test_the_score_field_is_blank() -> None:
+def test_the_score_is_the_one_the_owner_entered() -> None:
+    """The owner answered OQ8-4 on 2026-08-24 (commit 511c725): 95 / 100.
+
+    Until then this test asserted the field was still BLANK, which was the right
+    guard while the answer was outstanding — no agent may originate the number
+    (rule 55). The guard does not disappear now that the owner has answered, it
+    changes shape: the score is pinned to the owner's value, so an agent that
+    edits it still fails. A test that merely allowed "some digit" would let a
+    later agent quietly move it.
+    """
     text = _text()
-    assert _BLANK_SCORE.search(text), "the blank score field is gone"
-    assert not _FILLED_SCORE.search(text), (
-        "a score has been written into SELF-ASSESSMENT.md. OQ8-4 is the owner's "
-        "at 08-14; no agent may set it."
+    found = _FILLED_SCORE.search(text)
+    assert found, "the score the owner entered is gone from SELF-ASSESSMENT.md"
+    assert OWNER_SCORE in text, (
+        f"SELF-ASSESSMENT.md no longer carries the owner's score {OWNER_SCORE!r}. "
+        "OQ8-4 was answered by the owner at 2026-08-24; no agent may change it."
     )
 
 
