@@ -45,21 +45,31 @@ When they disagree, the artifact wins.
 | 4 | Language and scent — hints, pheromones, deception | **Executed, not verified.** [`04-VERIFICATION.md`](.planning/phases/04-language-and-scent/04-VERIFICATION.md) reads `human_needed`: all three mechanisms verified *mocked*, and a live-API confirmation of GATE-4 is the single open item |
 | 5 | Cloud exposure and tunnelling | **Both §10.4 criteria PASS** — [`GATE-5-MEASUREMENT.md`](docs/phases/phase-5/GATE-5-MEASUREMENT.md), closed on the fourth attempt by two full rounds between two machines on two networks. `05-VERIFICATION.md` still reads `human_needed`; its one open item is a tracker scope decision, not a code gap |
 | 6 | Security — commit-reveal, nonce, Step-0 | Verified — [`06-VERIFICATION.md`](.planning/phases/06-security-and-cryptography/06-VERIFICATION.md) `passed`, GATE-6 all three criteria PASS |
-| 7 | Reporting shell — Gmail, live GUI, replay viewer | **Executed, NOT verified.** 11 of 12 plans have run; **no `07-VERIFICATION.md` exists**. [`GATE-7-MEASUREMENT.md`](docs/phases/phase-7/GATE-7-MEASUREMENT.md): criteria 2 and 3 PASS, criterion 1 **dry-run PASS + live PENDING** |
-| 8 | Submission and league operations | **In progress, not verified** — no `08-VERIFICATION.md` exists. [`docs/SUBMISSION-CHECKLIST.md`](docs/SUBMISSION-CHECKLIST.md) is re-derived from the tree on every run of `scripts/check_submission.py` and reports its own remaining gaps |
+| 7 | Reporting shell — Gmail, live GUI, replay viewer | **Executed, NOT verified.** 11 of 12 plans have run; **no `07-VERIFICATION.md` exists**. [`GATE-7-MEASUREMENT.md`](docs/phases/phase-7/GATE-7-MEASUREMENT.md): criteria 2 and 3 PASS, criterion 1 **dry-run PASS + live PASS** — two supervised live sends on 2026-08-24, ids `1a033cb20cd085a4` and `1a034cee5b7e2b3f` |
+| 8 | Submission and league operations | **League operations complete; phase not formally verified** — two counted series played and reported 2026-08-24 (see *The league, as played* below); no `08-VERIFICATION.md` exists. [`docs/SUBMISSION-CHECKLIST.md`](docs/SUBMISSION-CHECKLIST.md) is re-derived from the tree on every run of `scripts/check_submission.py` and reports its own remaining gaps |
 
-**Three things this repository does not claim.**
+**The league, as played — 2026-08-24.**
 
-- **No game report has ever been delivered by mail.** Every shipped `config/*/reporting.json`
-  reads `"mode": "dry_run"`, which writes the report to disk and transmits nothing. The MIME
-  shape, the send-only scope check and the gatekeeper are proven; the live send is PENDING.
-- **No league game has been played.** The remote rounds on record are this project's own two
-  seats playing each other across two machines, not a match against another team.
-- **No games-played figure appears anywhere in this file.** Misreporting it is rule 38, an
-  absolute disqualification. The counters are mechanical
-  (`config/*/games_played.json`); the *declared* value is a human decision still open, with
-  the evidence gathered in
-  [`GAMES-PLAYED-RECONSTRUCTION.md`](docs/phases/phase-7/GAMES-PLAYED-RECONSTRUCTION.md).
+Until that date this section said no league game had been played and no report had ever been
+mailed. Both statements were true when written and are superseded; they are named here rather
+than quietly deleted, because the difference between them is the whole of Phase 9.
+
+- **Two counted series, against two different teams, both won.** `khm-mn17` 60 – `s82kma9e` 40,
+  and `khm-mn17` 60 – `uoh-mh01` 40; 4–2 in sub-games each. That meets Table 18 row 3
+  (minimum two, status **fixed**, different opponents), whose sanction under rule 31 is no
+  passing grade. Evidence: `config/police/league_ledger.json` and the committed artifact
+  bundles under `game_artifacts/kit/`.
+- **Both reports were delivered by mail**, Gmail ids `1a033cb20cd085a4` and
+  `1a034cee5b7e2b3f`. Every shipped `config/*/reporting.json` still reads `"mode": "dry_run"`;
+  the reporter lifts it in memory for one supervised send and **refuses to run at all if the
+  file on disk already says `live`**, so the safe default survives a real send.
+- **Settlement preceded every send.** Both teams derived the trimmed-scope consensus digest
+  independently and compared before either released a report — `3762a0df…` and `a2c80c95…`.
+  Rule 35 zeroes both teams for contradictory reports, so agreement is established first and
+  the send is the consequence, not the negotiation.
+- **Three unscored friendlies are excluded from every count.** Rule 38 binds the declaration to
+  games actually emailed. The friendlies are diagnostic evidence, not league history, and one
+  of them is why two conformance defects were found before they could cost a counted game.
 
 ---
 
