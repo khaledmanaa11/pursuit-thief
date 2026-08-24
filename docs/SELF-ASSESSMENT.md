@@ -9,12 +9,27 @@ this rule exists to prevent. The score is a claim about the software.
 
 ## The score
 
-> ### Score: ______ / 100
+> ### Score: 95 / 100
 >
-> **DELIBERATELY BLANK (OQ8-4).** A numeric claim about the owner's own work is the owner's to
-> make. No agent filled this in; 08-11 drafted the evidence, and the human filling the
-> submission form at 08-14 writes the number. See
+> **Entered by the owner, Khaled Manaa, on 2026-08-24 (OQ8-4 closed).** A numeric claim about
+> the owner's own work is the owner's to make; 08-11 drafted the evidence below and no agent
+> chose this number. See
 > [`phases/phase-8/SUBMISSION-RUNBOOK.md`](phases/phase-8/SUBMISSION-RUNBOOK.md) §4.
+>
+> **What the audit measured at the time of scoring** (`scripts/check_submission.py`, HEAD
+> 2026-08-24): **73 PASS, 1 GAP, 13 UNJUDGED** over 87 rows — down from the 4 GAPs this
+> document was drafted against. Coverage **97.80%** against an 85% floor, **3903** tests
+> passing, `ruff` 0, the 150-line limit clean over 732 tracked files under both a pre-commit
+> hook and CI, and CI green on both published repositories.
+>
+> **The single remaining GAP is a false negative and should be read as such.** G6-08 runs
+> `git tag -l` against the *development* repository and finds nothing; the rule-41 tag `v1.00`
+> is annotated and pushed on **both submission repositories**, which is where the rule applies.
+>
+> **The 13 UNJUDGED rows are not claimed as passes by the audit** — they are TDD process,
+> no-duplication and zero-hardcoded-values, none of which a path-and-pattern gate can prove.
+> A score of 95 necessarily reads most of them favourably, and §3 below states what the
+> evidence does not cover so a grader can weigh that directly.
 
 **Refresh the evidence before scoring** — every number below is re-derivable in two commands,
 and a stale table is worse than no table:

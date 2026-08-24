@@ -1,6 +1,6 @@
 # Submission form — *Submitting Final Project UOH CS B 2026*
 
-**Team:** `khm-mn17` · **Prepared:** 2026-08-24 · **Status:** ⚠️ **one scored game short — see §Blocker**
+**Team:** `khm-mn17` · **Prepared:** 2026-08-24 · **Status:** form complete · ⚠️ **one scored game short — see §Blocker**
 
 > Every figure below is copied from a committed artifact, not from memory. The sources are named
 > per row so a grader — or a future session — can re-derive them. Fields marked ⬜ are the
@@ -14,11 +14,11 @@
 | # | Field | Value | Source |
 |---|---|---|---|
 | 1 | Group ID code (8 chars, English, no spaces) | **`khm-mn17`** | `config/<role>/security.json` → `team_code` |
-| 2 | Self-scoring recommendation | ⬜ **owner fills** | [SELF-ASSESSMENT.md](SELF-ASSESSMENT.md) — rule 55: **code quality only**, never league results |
+| 2 | Self-scoring recommendation | **95 / 100** | [SELF-ASSESSMENT.md](SELF-ASSESSMENT.md) — rule 55: **code quality only**, never league results. Entered by the owner 2026-08-24 |
 | 3 | Cop repository URL | `https://github.com/khaledmanaa11/pursuit-police` | `league.json` → `repo_urls.own_cop`; tag `v1.00` @ `406b9e45…` |
 | 4 | Thief repository URL | `https://github.com/khaledmanaa11/pursuit-thief` | `league.json` → `repo_urls.own_thief`; tag `v1.00` @ `e8481e2b…` |
 | 5 | AI Agent email that sent results | `khaled.mnaa43@gmail.com` | Gmail message id `1a033cb20cd085a4` |
-| 6 | Student 1 | Khaled Manaa · ID ⬜ · Hebrew ⬜ | — |
+| 6 | Student 1 | Khaled Manaa · ID `325424240` · ח'אלד מנאע | — |
 | 7 | Student 2 | **none — one-person team** | — |
 | 8 | Legal games played **and emailed** | **1** | `config/police/league_ledger.json`, one entry, `scored: true` |
 | 9 | Maximum points accumulated | **60** | `result_khm-mn17-vs-s82kma9e.json` → `final_result.total_score` |
