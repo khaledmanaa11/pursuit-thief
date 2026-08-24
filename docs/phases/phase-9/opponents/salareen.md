@@ -1,6 +1,6 @@
 # Opponent: `salareen` — compatibility exchange
 
-**Status:** compatibility check (no endpoints exchanged yet) · **Opened:** 2026-08-23 ·
+**Status:** UNSCORED FRIENDLY PLAYED 2026-08-23 (see §Result) · **Opened:** 2026-08-23 ·
 **Packet this answers:** [../KIT-EXCHANGE-PACKET.md](../KIT-EXCHANGE-PACKET.md)
 
 ## What they sent
@@ -9,7 +9,7 @@
 |---|---|
 | group_id | `salareen` |
 | Members | Areen Tarabeh, Saleh Hammam |
-| Police repo | `https://github.com/SalehHammam25/salareen-cop` · branch `feat/strategy-pursuit-lite` · SHA `3b6beb07abed7226d434cf8bf42a58094892faeb` |
+| Police repo | `https://github.com/SalehHammam25/salareen-cop` · branch `feat/strategy-pursuit-lite` · SHA **`1009fe1e526e32e43609438c84c808baf367101e`** (updated 2026-08-23: they fixed their role scheduling to the alphabetical group-id rule; superseded `3b6beb07…`) |
 | Thief repo | `https://github.com/SalehHammam25/salareen-thief` · branch `feat/strategy-evasion-lite` · SHA `70b26233b5d19d5146cd94b18414216761203e5b` |
 | Terms SHA-256 | `ad9e1bfd724e9debcde523833381cb7982a5d619d693d3738b59e0da61f4d81a` |
 | Tools | `negotiate(message)` `receive_turn(message)` `submit_audit(payload)` `receive_control(message)` |
@@ -30,6 +30,58 @@ Derived for this pairing (`khm-mn17` sorts before `salareen`):
 | `game_uid` with `setting: "Haifa"` | `f5e8118d-dbd5-7520-075f-8839b7bf1e11` |
 | `game_uid` with `setting: "New York"` | `8126f751-e9ee-72a8-830e-1b96e4e8d97c` |
 | our seat | police in g01 g03 g05 · thief in g02 g04 g06 |
+
+## Role schedule — CONFIRMED COMPLEMENTARY 2026-08-23
+
+They derive `g1 thief, g2 police, g3 thief, g4 police, g5 thief, g6 police`. We derive
+`khm-mn17 < salareen` -> natural police -> police in the odd sub-games. Checked against
+`pursuit.kit.outcome.role_for` for all six: **exact complement, no `SPAR-N07` role collision.**
+
+
+## Result — unscored friendly, 2026-08-23
+
+Six sub-games, all settled. `game_id` `khm-mn17-vs-salareen`, `game_uid`
+`f5e8118d-dbd5-7520-075f-8839b7bf1e11`. Reporting stayed `dry_run`; nothing was sent and the
+ledger carries no row. Token spend 68,351 of the 200,000 ceiling.
+
+| g | our role | outcome | raw | settled |
+|---|---|---|---|---|
+| 1 | police | capture, 22 steps | 20-5 | **0-0 tamper forfeit** |
+| 2 | thief | survival, 35 steps | 10-5 | 10-5 |
+| 3 | police | capture, 20 steps | 20-5 | **0-0 tamper forfeit** |
+| 4 | thief | survival, 35 steps | 10-5 | 10-5 |
+| 5 | police | capture, 32 steps | 20-5 | **0-0 tamper forfeit** |
+| 6 | thief | survival, 35 steps | 10-5 | 10-5 |
+
+**Settled series: 30-15 to khm-mn17.** Raw would be 90-30; the three police sub-games are
+tamper forfeits because our audit of the opponent's revealed chain failed.
+
+### The audit failures are THEIRS, and the diagnosis is exact
+
+Every one of the three failures is the opponent's FINAL record, in the sub-game we played
+police. Layer by layer, on their own bytes:
+
+* their final record **re-hashes correctly** under our canonical form -- so this is not an
+  encoding, separator or `ensure_ascii` divergence;
+* their chain passes **integrity and physics** in full;
+* it fails the **capture-answer** layer (`audit_capture.check_answer`): their thief answered
+  `caught: true` for the cell we claimed, while its own sealed `position` in that same record
+  is a different cell -- `[1,1]` vs `[0,0]`, `[5,5]` vs `[6,6]`, `[5,5]` vs `[6,6]`. One
+  diagonal step out, all three times.
+
+So their thief conceded captures that its own reveal says never happened. We did not earn
+those three captures and our audit correctly refused to bank them.
+
+**Our own chains are clean in all six sub-games** -- every record re-hashes against its own
+commit and passes integrity and physics, so an honest opponent auditing us passes.
+
+### What this means for a counted series
+
+A false concession pays the conceding side 5 over the 0 a forfeit gives it, so the kit checks
+it. If this had been scored: our report says 0-0 for those three, theirs would likely say
+capture -- **contradictory reports, rule 35, both teams zero.** Any opponent whose thief
+concedes off-cell must fix it before a counted game, and it is worth saying so in first
+contact.
 
 ## Before sending — the blanks and the two decisions
 
