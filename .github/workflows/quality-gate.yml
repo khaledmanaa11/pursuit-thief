@@ -89,6 +89,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Ubuntu's CPython ships tkinter as a SEPARATE package; Windows' bundles it.
+      # `gui/replay_app.py` imports tkinter at module scope, so without this the
+      # whole of `tests/integration/test_replay_roundtrip.py` fails at COLLECTION
+      # and pytest exits 2 having run nothing -- which is how this job was red on
+      # every push from 2026-08-20 to 2026-08-24 while the same suite passed on
+      # Windows. Only the import is needed, never a display: `replay_app.main`
+      # returns `ReplayExit.UNREADABLE` before it reaches `tk.Tk()`, and that is
+      # the only path the test drives.
+      - name: tkinter (Ubuntu packages it apart from python3)
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run ruff check .
