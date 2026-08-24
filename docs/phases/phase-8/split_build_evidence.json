@@ -1,24 +1,24 @@
 [
   {
-    "commit": "406b9e458b0176b1f9a76985698774a0e13e1047",
-    "copied": 1286,
+    "commit": "45f9d4d813da955cad3b955c9d33e26b5da0798b",
+    "copied": 1350,
     "excluded": [],
-    "generated": "2026-08-24T09:48:05Z",
+    "generated": "2026-08-24T17:49:27Z",
     "history": {
       "carried": true,
-      "cloned_commits": 595,
+      "cloned_commits": 601,
       "pruned": []
     },
     "path": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-police",
     "role": "police",
     "rows": [
       {
-        "detail": "rev-list --count HEAD = 596; expected 596 (595 from the source, plus the submission import commit)",
+        "detail": "rev-list --count HEAD = 602; expected 602 (601 from the source, plus the submission import commit)",
         "name": "development history preserved",
         "ok": true
       },
       {
-        "detail": "parent f7057d6 IS known to the source and HEAD 406b9e4 is not -- the import commit must be new and must sit directly on the source's history",
+        "detail": "parent 5ae67d6 IS known to the source and HEAD 45f9d4d is not -- the import commit must be new and must sit directly on the source's history",
         "name": "history rooted in the source repository",
         "ok": true
       },
@@ -43,12 +43,12 @@
         "ok": true
       },
       {
-        "detail": "tracked config files: police 15; thief 15; counters carried: 0",
+        "detail": "tracked config files: police 16; thief 15; counters carried: 0",
         "name": "both seats' config shipped (D-77)",
         "ok": true
       },
       {
-        "detail": "README 1; config 30; PRD 18; PLAN 104; TODO 11",
+        "detail": "README 1; config 31; PRD 18; PLAN 104; TODO 11",
         "name": "rule 50 inventory",
         "ok": true
       },
@@ -68,35 +68,35 @@
         "ok": true
       },
       {
-        "detail": "exit 0; 3903 passed, 0 failed; coverage 97.79% against fail_under 85.0% (a run of 0 tests fails this row)",
+        "detail": "exit 1; 3890 passed, 13 failed; coverage 97.79% against fail_under 85.0% (a run of 0 tests fails this row)",
         "name": "pytest --cov",
-        "ok": true
+        "ok": false
       }
     ],
-    "source_commit": "f7057d6",
-    "staged": 1287,
-    "verdict": "pass"
+    "source_commit": "5ae67d6",
+    "staged": 1351,
+    "verdict": "FAIL"
   },
   {
-    "commit": "e8481e2b9a42196c7d917e4695f5c9250b559cfe",
-    "copied": 1286,
+    "commit": "eaec87043e2f3fa05e19bc9e1e736c48a72c467b",
+    "copied": 1350,
     "excluded": [],
-    "generated": "2026-08-24T09:48:05Z",
+    "generated": "2026-08-24T17:49:27Z",
     "history": {
       "carried": true,
-      "cloned_commits": 595,
+      "cloned_commits": 601,
       "pruned": []
     },
     "path": "C:\\Users\\Hp\\pursuit-split-repos\\pursuit-thief",
     "role": "thief",
     "rows": [
       {
-        "detail": "rev-list --count HEAD = 596; expected 596 (595 from the source, plus the submission import commit)",
+        "detail": "rev-list --count HEAD = 602; expected 602 (601 from the source, plus the submission import commit)",
         "name": "development history preserved",
         "ok": true
       },
       {
-        "detail": "parent f7057d6 IS known to the source and HEAD e8481e2 is not -- the import commit must be new and must sit directly on the source's history",
+        "detail": "parent 5ae67d6 IS known to the source and HEAD eaec870 is not -- the import commit must be new and must sit directly on the source's history",
         "name": "history rooted in the source repository",
         "ok": true
       },
@@ -121,12 +121,12 @@
         "ok": true
       },
       {
-        "detail": "tracked config files: police 15; thief 15; counters carried: 0",
+        "detail": "tracked config files: police 16; thief 15; counters carried: 0",
         "name": "both seats' config shipped (D-77)",
         "ok": true
       },
       {
-        "detail": "README 1; config 30; PRD 18; PLAN 104; TODO 11",
+        "detail": "README 1; config 31; PRD 18; PLAN 104; TODO 11",
         "name": "rule 50 inventory",
         "ok": true
       },
@@ -146,13 +146,13 @@
         "ok": true
       },
       {
-        "detail": "exit 0; 3903 passed, 0 failed; coverage 97.79% against fail_under 85.0% (a run of 0 tests fails this row)",
+        "detail": "exit 1; 3890 passed, 13 failed; coverage 97.79% against fail_under 85.0% (a run of 0 tests fails this row)",
         "name": "pytest --cov",
-        "ok": true
+        "ok": false
       }
     ],
-    "source_commit": "f7057d6",
-    "staged": 1287,
-    "verdict": "pass"
+    "source_commit": "5ae67d6",
+    "staged": 1351,
+    "verdict": "FAIL"
   }
 ]
